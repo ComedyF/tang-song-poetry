@@ -1,40 +1,61 @@
 # 诗境 · 唐诗三百首与宋词三百首
 
-**第一轮视觉提案**　“诗境”为暂用名。这里收录七张效果图、四段循环动效和一篇剧本试读。画面用于讨论，按钮与问答尚未接入网站。
+[**看 88 秒带乐合片**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/poetry-v02.mp4)　·　[**看 8 秒手机竖屏开场**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/mobile.mp4)　·　[读配乐手记与出处](./design/v02/listening.md)　·　[回看 V0.1](https://github.com/ComedyF/tang-song-poetry/tree/design/poetry-v1)
 
-[下载 32 秒无声样片](./design/motion/poetry.mp4?raw=1)　·　[七张静态原图](./design/screens)　·　[《空席》三幕试读](./design/empty-seat.md)　·　[首版功能与阅读规则](./design/reading.md)
+“诗境”是暂用名。这里是 V0.2 设计评审稿，保留两版首页供选择。视频有声，页内动图静音。若浏览器开始下载，保存后打开即可播放。画面里的控件用于演示，网站尚未开发。
 
-## 翻开两本书
+## 两种翻开书的方式
 
-一条金色水脉从唐诗的山间流出，到宋词卷前化成细纹。读者可以点书封切换选本，也可以直接在右侧从篇名开始。图中打开的是五言绝句一节。
+| V0.1　两册并立 | V0.2　日月同卷 |
+| --- | --- |
+| [![两册书封并立，右边是目录](./design/screens/01-home.png)](./design/screens/01-home.png) | [![展开的书页，左日右月，目录在画面下方](./design/v02/stills/home.png)](./design/v02/stills/home.png) |
+| 左边选书，右边查篇名。读者一眼可以看见五行目录。 | 两幅书封在书脊相接。篇名缩小约一半，下面排两列，共六篇。 |
+| [放大看首页](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v1/design/screens/01-home.png)　·　[原无声样片](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v1/design/motion/poetry.mp4) | [放大看首页](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/stills/home.png)　·　[听《开卷》](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/home.mp4) |
 
-[![双书首页的八秒动效，青绿峰峦与烟粉江南并列，右侧为五言绝句目录](./design/motion/home.webp)](./design/screens/01-home.png)
+V0.2 里，唐诗页的日光先照到瀑布。筝声上行，金色的水沿书脊落到书签上。箫声接过来，宋词页的桥灯和船灯才亮。两侧书名和下方标签都可以作为换书入口，读者可以直接选篇。
 
-## 同一处读诗，三种心境
+[![《开卷》静音预览，金光顺着书脊流向红书签，宋词一侧的灯次第亮起](./design/v02/preview/home.webp)](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/home.mp4)
 
-点任一动图可以查看对应的静态原图。若想安静阅读，可直接打开[静态图集](./design/screens)。
+### 手机上先看画，再看篇名
 
-### 《江雪》　雪落在字外
+[手机原图](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/stills/mobile.png)　·　[手机竖屏开场，约 3.4 MB](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/mobile.mp4)
 
-远山前细雪斜行，近处雪片稍快。钓线下的水纹散开，江上那个人始终不动。
+<a href="https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/mobile.mp4"><img src="./design/v02/stills/mobile.png" width="330" alt="手机首页双书共景，书签下是单列六篇目录，屏幕下方有书目、人物、地图和年表"></a>
 
-[![柳宗元《江雪》阅读页，银白江面有一舟一人](./design/motion/snow.webp)](./design/screens/02-snow.png)
+目录切为单列，卷名和“完整目录”留在同一行。缩小的是首页篇名，三张阅读页的诗词正文尺寸保留。正式排版时，手机可随系统调大字号，整行都可以点。
 
-### 《春晓》　雨已经停了
+## 听一遍，再看一句
 
-“夜来风雨声”发生在昨夜。今早只剩一滴檐水、几片落花。读到最后一句，再看石阶。
+合片按下面的顺序播放。单独的视频保留原画尺寸。音乐文件也保留了水声、风声等环境音。
 
-[![孟浩然《春晓》阅读页，雨后花瓣掠过窗前，檐水落入庭院](./design/motion/spring.webp)](./design/screens/03-spring.png)
+| 合片起点 | 画面 | 有声视频 | 单独听 | 一处细节 |
+| --- | --- | --- | --- | --- |
+| 00:00 | 首页 | [横屏 8 秒](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/home.mp4) · [竖屏 8 秒](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/mobile.mp4) | [开卷](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/music/home.mp3) | 金光落到书签，江南灯起 |
+| 00:08 | 柳宗元《江雪》 | [24 秒](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/snow.mp4) | [寒汀](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/music/snow.mp3) | 高处一声泛音，江上看清一个人 |
+| 00:32 | 孟浩然《春晓》 | [24 秒](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/spring.mp4) | [花信](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/music/spring.mp3) | 前夜的雨声退去，一片花落在水面 |
+| 00:56 | 苏轼《水调歌头》下阕 | [32 秒](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/moon.mp4) | [共月](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/music/moon.mp3) | 近处杯中有月，远处空杯只亮了杯沿 |
 
-### 《水调歌头》　两只酒盏
+四段都是参考传统五声音程、乐器记载创作的新曲。录制样片采用数字合成和现代乐器采样。时代依据、取舍、样本授权和选本页码见[配乐手记](./design/v02/listening.md)。
 
-远处是万家灯火，近处只有两只杯子。长词可以在上阕与下阕之间切换。画面示范下阕，原词小序随全文保留。
+### 《江雪》　孤舟蓑笠翁
 
-[![苏轼《水调歌头》下阕，月光照亮夜色和桌上两只酒盏](./design/motion/moon.webp)](./design/screens/04-moon.png)
+前两句写千山万径，舟被江雾掩住。琴音忽然高了，视线才落到船上。末句风歇，钓线还在。
 
-## 入戏 · 空席
+[![雪雾变薄，山前的孤舟显露，钓线旁一圈水纹散开](./design/v02/preview/snow.webp)](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/snow.mp4)
 
-按下“入戏”，从原词走进一个虚构的瞬间。读者决定何时翻到下一幕，也能随时回到刚读的那句词。
+### 《春晓》　花落知多少
+
+先听见枝头一问一答。第三句是对昨夜的回想，窗外的雨短暂重现。回到清晨，循着一片花，看它落在哪里。
+
+[![庭院在一阵斜雨后复明，翻转的花瓣落向池面](./design/v02/preview/spring.webp)](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/spring.mp4)
+
+### 《水调歌头》　千里共婵娟
+
+乌云经过月轮，灯火沿山而下。最后一声琴，落在桌子另一端。词的小序写了“兼怀子由”，两只酒盏是为这份思念设计的画面。
+
+[![云过月明，江中碎光顺流而下，月光来到窗前](./design/v02/preview/moon.webp)](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v02/design/v02/film/moon.mp4)
+
+## 从两只酒盏走进《空席》
 
 > 席间有人问，多的那一盏给谁。
 >
@@ -44,20 +65,6 @@
 >
 > 子由，我也跟着看了一眼。
 
-[![《空席》第二幕，一只手扶着酒盏，敞开的门外空无一人](./design/screens/05-drama.png)](./design/empty-seat.md)
+[读完三幕与第一人称独白](./design/empty-seat.md)　·　[看剧本画面](./design/screens/05-drama.png)　·　[看两次中秋的人物、地图、年表和问诗](./design/screens/07-atlas.png)
 
-以上为当代创作的文学演绎。[读完三幕，查看小序和史料](./design/empty-seat.md)。
-
-## 从一句“子由”走到第二年中秋
-
-点“人物”看苏轼和苏辙的关系，点“时空”看密州、澶濮之间和徐州。拖动年表，读者能追到下一年的重逢。右侧“问诗”示范如何答复读者，并把回答带回原典。
-
-![两次中秋专题，人物关系、地点示意、时间轴与问诗并列](./design/screens/07-atlas.png)
-
-图中人物为艺术想象，地点间的虚线表示事件先后。示例回答由编辑据原典撰写。[核对出处](./design/empty-seat.md#读完以后)
-
-## 在手机上读
-
-左起为选书、读词、入戏。目录紧接双书，文字移到画面下方。主操作靠近拇指，在阅读页即可查看上下阕。
-
-![手机竖屏对照，依次为双书目录、水调歌头下阕、空席剧本](./design/screens/06-mobile.png)
+以上是文学演绎。人物关系、时代地点与可考事实另列出处。[首版阅读、收藏、剧本、图谱、历史地图、时间轴和 AI 问诗的完整设计](./design/reading.md)仍在讨论中。
