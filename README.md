@@ -1,8 +1,18 @@
 # 诗境 · 唐诗三百首与宋词三百首
 
+**V0.3.1 阅读页评审稿**　从两册选本读到每一篇。原文、译注、赏析、故事、时空、入戏与问诗都可在临时交互样稿内试用。这里保存实际界面和逐篇文字。
+
+[**看阅读页与功能清单**](./design/v031/README.md)　·　[唐诗 29 首](./design/v031/tang.md)　·　[宋词 22 阕](./design/v031/song.md)　·　[作者与署名](./design/v031/authors.md)
+
+[![苏轼《水调歌头》，从一句原文出发，查译注、读赏析与故事、看相关人物和两次中秋。](./design/v031/screens/moon.jpg)](./design/v031/README.md)
+
+「问诗」暂时检索本篇资料，在线 AI 尚未接入。逐篇稿含文学演绎，史料与版本依据列在每篇末尾。全书篇目仍在校对。
+
+## 双书首页与配乐
+
 [**看电脑开卷　24 秒**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/film/scroll.mp4)　·　[**看手机开卷　24 秒**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/film/mobile.mp4)　·　[**听四首曲子各奏两遍　2 分钟**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/film/poetry-v03.mp4)　·　[看配乐手记与选本出处](./design/v03/notes.md)
 
-**V0.3 设计评审稿**　“诗境”为暂用名。这一稿把目录收进了山水。首页只留两页书，白日通往唐诗，月夜通往宋词。
+**V0.3 视听档案**　“诗境”为暂用名。这一稿把目录收进了山水。首页只留两页书，白日通往唐诗，月夜通往宋词。
 
 [![首页。唐诗与宋词在同一本打开的书上，左侧是晴日山河，右侧是月下江南。](./design/v03/stills/home.jpg)](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/stills/home.jpg)
 
@@ -33,7 +43,7 @@
 
 ## 听曲时留意第二遍
 
-[**两分钟带乐合片**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/film/poetry-v03.mp4)里，每曲连奏两遍。前 24 秒记录这次的开卷交互，后三段沿用 V0.2 的阅读页美术，按新乐句重新安排动效。临时样稿的阅读控件做了简化。
+[**两分钟带乐合片**](https://raw.githubusercontent.com/ComedyF/tang-song-poetry/refs/heads/design/poetry-v03/design/v03/film/poetry-v03.mp4)里，每曲连奏两遍。前 24 秒记录这次的开卷交互，后三段沿用 V0.2 的阅读页美术，按新乐句重新安排动效。目前的阅读控件见[新版阅读页](./design/v031/README.md)。
 
 | 第一遍 | 再一遍 | 画面 | 单轮无损音频 | 留意这一处 |
 | --- | --- | --- | --- | --- |
