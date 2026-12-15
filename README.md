@@ -1,5 +1,13 @@
 # 诗境 · 唐诗三百首与宋词三百首
 
+[**打开诗境**](https://shijing-tangsong.netlify.app/)　·　[按篇试听和查分谱](./design/reading-51/README.md)　·　[网站源文件](./docs)
+
+本次收录唐诗 29 首、宋词 22 阕。每篇各有一幅铺满阅读区的背景和一首循环配乐。可从 [《竹里馆》](https://shijing-tangsong.netlify.app/?poem=t2)、[《问刘十九》](https://shijing-tangsong.netlify.app/?poem=t23) 或 [《定风波》](https://shijing-tangsong.netlify.app/?poem=s70) 读起。点原文可查译注，点「入戏」进入三幕独白。直接打开单篇时，点顶部声音图标即可听曲。
+
+本页下方保存早期设计记录，当前配乐、画面和收录范围见上方链接。
+
+## 先前的设计稿
+
 **V0.3.1 阅读页评审稿**　从两册选本读到每一篇。原文、译注、赏析、故事、时空、入戏与问诗都可在临时交互样稿内试用。这里保存实际界面和逐篇文字。
 
 [**看阅读页与功能清单**](./design/v031/README.md)　·　[唐诗 29 首](./design/v031/tang.md)　·　[宋词 22 阕](./design/v031/song.md)　·　[作者与署名](./design/v031/authors.md)

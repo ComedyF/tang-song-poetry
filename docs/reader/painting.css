@@ -1,0 +1,287 @@
+/* A continuous picture plane under the text. Pan individual silk compositions toward
+   their visual anchor on a narrow screen without stretching the human figures. */
+#reader{--fx:75%;--fy:50%;--phone-x:82%;--phone-y:50%;--ease:68%;--edge:30%;--deep:76%}
+#reader[data-form=song]{--edge:43%;--ease:78%;--deep:83%}
+#reader[data-work=t1]{--fx:71%;--phone-x:71%}
+#reader[data-work=t2]{--fx:77%;--phone-x:79%}
+#reader[data-work=t3]{--fx:74%;--phone-x:78%}
+#reader[data-work=t4]{--phone-x:82%}
+#reader[data-work=t5]{--phone-x:78%}
+#reader[data-work=t6]{--phone-x:78%}
+#reader[data-work=t7]{--phone-x:72%}
+#reader[data-work=t8]{--phone-x:81%;--fy:63%}
+#reader[data-work=t9]{--phone-x:71%;--fx:64%;--fy:13%}
+#reader[data-work=t10]{--phone-x:81%}
+#reader[data-work=t11]{--phone-x:84%;--fy:27%}
+#reader[data-work=t12]{--phone-x:73%;--fy:88%}
+#reader[data-work=t13]{--phone-x:83%;--fy:48%}
+#reader[data-work=t14]{--phone-x:86%}
+#reader[data-work=t15]{--phone-x:77%;--fy:72%}
+#reader[data-work=t16]{--phone-x:79%;--fy:24%}
+#reader[data-work=t17]{--phone-x:79%;--fy:28%}
+#reader[data-work=t18]{--phone-x:84%;--fy:14%}
+#reader[data-work=t19]{--phone-x:72%;--fx:69%;--fy:22%}
+#reader[data-work=t20]{--phone-x:78%;--fy:23%}
+#reader[data-work=t21]{--phone-x:56%;--fx:70%;--fy:66%}
+#reader[data-work=t22]{--phone-x:92%;--fy:46%}
+#reader[data-work=t23]{--phone-x:86%;--fy:68%}
+#reader[data-work=t24]{--phone-x:89%;--fy:18%}
+#reader[data-work=t25]{--phone-x:85%;--fy:34%}
+#reader[data-work=t26]{--phone-x:74%;--fy:64%}
+#reader[data-work=t27]{--phone-x:83%}
+#reader[data-work=t28]{--phone-x:78%;--fy:8%}
+#reader[data-work=t29]{--phone-x:83%;--fy:24%}
+#reader[data-work=s1]{--phone-x:82%;--fy:24%}
+#reader[data-work=s2]{--phone-x:83%;--fy:34%}
+#reader[data-work=s3]{--phone-x:84%}
+#reader[data-work=s4]{--phone-x:75%;--fy:19%}
+#reader[data-work=s5]{--phone-x:87%;--fy:25%}
+#reader[data-work=s6]{--phone-x:84%;--fy:29%}
+#reader[data-work=s7]{--phone-x:86%;--fy:13%}
+#reader[data-work=s63]{--phone-x:52%;--fx:54%;--fy:13%}
+#reader[data-work] #land #sky::before{
+ inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;filter:none;
+ background:var(--picture) var(--fx) var(--fy)/cover no-repeat
+}
+body:not(.onstage) #reader[data-view=verse] #land{inset:0}
+body:not(.onstage) #reader[data-view=verse] #land :is(#sky,#film){
+ inset:0;width:100%;height:100%;max-width:none;
+ -webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:var(--fx) var(--fy)
+}
+#reader[data-view=verse] #land .veilLight{
+ --glaze:color-mix(in srgb,var(--wash) var(--ease),transparent);
+ --light:color-mix(in srgb,var(--wash) var(--deep),transparent);
+ background:linear-gradient(to right,var(--glaze) 0%,var(--light) 16%,var(--glaze) var(--edge),transparent calc(var(--edge) + 29%));
+}
+#reader[data-view=verse] #under{background:color-mix(in srgb,var(--wash) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#reader[data-view=verse] .folioBody{background:none}
+#reader[data-view=verse] #leafSource{opacity:1}
+#reader[data-view=verse] :is(#leafSource,#return,#creator,#parts button:not([aria-pressed=true]),#foreword){
+ color:color-mix(in srgb,var(--piece) 83%,var(--soft));text-shadow:0 0 7px var(--wash),0 0 2px var(--wash)
+}
+#reader[data-view=verse] :is(.perform,#parts [aria-pressed=true],.line.chosen){
+ color:color-mix(in srgb,var(--rust) 55%,var(--piece));text-shadow:0 0 6px var(--wash),0 1px 2px var(--wash)
+}
+#reader[data-view=verse] #verse{text-shadow:0 0 3px var(--wash),0 0 10px var(--wash)}
+#reader[data-view=verse] #poemtitle{text-shadow:0 .01em .065em color-mix(in srgb,var(--wash) 70%,transparent),0 0 .22em var(--wash)}
+#reader[data-view=verse] .fiber{opacity:.16}
+#reader[data-view=verse] #dust{mask-image:linear-gradient(90deg,#0002 25%,#000 59%)}
+@media(min-aspect-ratio:901/1000) and (min-width:641px){
+ #reader[data-view=verse]:not(.snow) #leafTools button:not([aria-pressed=true]){background:#142128a8;border-color:#fffae680}
+ #reader[data-view=verse]:not(.snow) #leafTools button:hover{color:#ffe7ba;background:#142128db}
+ body:not(.onstage) #reader[data-view=verse].moon #land{background:var(--wash) var(--picture) left 33%/148% auto no-repeat;container-type:size}
+ body:not(.onstage) #reader[data-view=verse].moon #land #film{
+   left:auto;width:clamp(49%,calc((100cqh - var(--foot))*1.17),100%);height:calc(100% - var(--foot));object-position:55% 20%;
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)
+ }
+ #reader[data-view=verse].moon #land .veilLight{--ease:61%;--deep:67%}
+}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ body:not(.onstage) #reader[data-view=verse] #land{inset:var(--access) 0 0}
+ body:not(.onstage) #reader[data-view=verse] #land #sky::before{background-position:var(--phone-x) var(--phone-y)}
+ body:not(.onstage) #reader[data-view=verse] #land #film{object-position:var(--phone-x) var(--phone-y)}
+ #reader[data-view=verse]{--ease:69%;--deep:79%}
+ #reader[data-view=verse][data-form=song]{--ease:78%;--deep:84%}
+ #reader[data-view=verse] #land .veilLight{
+   background:linear-gradient(180deg,transparent calc(var(--cut) * .68),var(--glaze) calc(var(--cut) + .85em),var(--light) 75%,var(--glaze)),
+   linear-gradient(90deg,transparent 51%,color-mix(in srgb,var(--wash) 12%,transparent));
+ }
+ #reader[data-view=verse] #land #dust{height:100%;mask-image:linear-gradient(#000,#0005 57%,#0001)}
+}
+@media (hover:hover){
+ #reader[data-view=verse] #return:hover,#reader[data-view=verse] #leafSource:hover,#reader[data-view=verse] #creator:hover,#reader[data-view=verse] .perform:hover{color:var(--rust)}
+}
+/* Let a narrow column of light spill down the right of portrait pages.
+   Long lines in ci have their own wider veil. */
+#reader[data-work=s8]{--fx:90%;--fy:69%}
+#reader[data-work=s9]{--fx:56%;--fy:7%}
+#reader[data-work=s10]{--fx:56%;--fy:28%}
+#reader[data-work=s11]{--fx:19%;--fy:13%}
+#reader[data-work=s12]{--fx:49%;--fy:47%}
+#reader[data-work=s64]{--fx:78%;--fy:65%}
+#reader[data-work=s65]{--fx:65%;--fy:65%}
+#reader[data-work=s66]{--fx:79%;--fy:40%}
+#reader[data-work=s67]{--fx:74%;--fy:14%}
+#reader[data-work=s68]{--fx:71%;--fy:69%}
+#reader[data-work=s69]{--fx:73%;--fy:59%}
+#reader[data-work=s70]{--fx:81%;--fy:57%}
+#reader[data-work=s71]{--fx:81%;--fy:37%}
+#reader[data-work=s72]{--fx:76%;--fy:26%}
+@media(min-aspect-ratio:901/1000) and (min-width:641px){
+ #reader[data-view=verse][data-form=song]{--ease:71%;--deep:80%;--edge:38%}
+ #reader[data-view=verse]:is([data-work=s11],[data-work=s12],[data-work=s65],[data-work=s69]){--edge:32%;--ease:67%;--deep:75%}
+ #reader[data-view=verse][data-work=s11] #land .veilLight{mask-image:radial-gradient(ellipse 26% 24% at 42% 20%,transparent,#000 78%)}
+ #reader[data-view=verse][data-work=s12] #land .veilLight{mask-image:radial-gradient(ellipse 19% 40% at 64% 49%,transparent,#000)}
+ #reader[data-view=verse][data-work=t7]{--edge:42%}
+ #reader[data-view=verse][data-work=t17]{--edge:43%;--ease:73%}
+ #reader[data-view=verse]:is([data-work=t8],[data-work=t13],[data-work=t25],[data-work=t3]){--ease:60%;--deep:70%}
+ #reader[data-view=verse]:is([data-work=t2],[data-work=t10],[data-work=t23],[data-work=t29]){--ease:50%;--deep:69%}
+ #reader[data-view=verse][data-work=t21]{--ease:51%;--deep:65%}
+}
+@media (max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-view=verse][data-form=tang] #land .veilLight{
+  --ease:71%;--deep:80%;
+  background:linear-gradient(180deg,transparent calc(var(--cut)*.64),var(--glaze) calc(var(--cut) + .86em),var(--light) 72%,var(--glaze) 87%,color-mix(in srgb,var(--wash) 49%,transparent));
+  -webkit-mask-image:linear-gradient(90deg,#000 51%,#000f 58%,#0004 94%,#0001);
+  mask-image:linear-gradient(90deg,#000 51%,#000f 58%,#0004 94%,#0001);
+ }
+ #reader[data-view=verse][data-form=song] #land .veilLight{
+  --ease:76%;--deep:82%;
+  background:linear-gradient(180deg,transparent calc(var(--cut)*.6),var(--glaze) calc(var(--cut) + .83em),var(--light) 69%,var(--glaze) 86%,color-mix(in srgb,var(--wash) 62%,transparent));
+  -webkit-mask-image:linear-gradient(90deg,#000 74%,#000d 92%,#0009);
+  mask-image:linear-gradient(90deg,#000 74%,#000d 92%,#0009)
+ }
+ #reader.snow[data-view=verse][data-form=tang] #land .veilLight{
+  --ease:52%;--deep:67%;
+  -webkit-mask-image:linear-gradient(90deg,#000 33%,#000c 48%,transparent 72%);
+  mask-image:linear-gradient(90deg,#000 33%,#000c 48%,transparent 72%);
+ }
+ #reader.moon[data-view=verse][data-form=song] #land .veilLight{--ease:55%;--deep:63%}
+ #reader[data-view=verse][data-work=t17] #poemtitle{font-size:clamp(26px,9.54vw,62px);letter-spacing:.042em}
+}
+@media(max-width:374px){
+ #reader[data-view=verse][data-work=t17] #poemtitle{font-size:9.45vw}
+}
+
+@media (min-aspect-ratio:901/1000) and (min-width:641px) and (max-width:910px){
+ #reader[data-view=verse]:is([data-work=s9],[data-work=s8],[data-work=s12]){--edge:49%;--ease:77%}
+}
+/* Raise the top edge to keep the night sky in view on wide tablets. */
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader:is([data-work=t2],[data-work=t7],[data-work=t8],[data-work=t10],[data-work=t17],[data-work=t29],[data-work=s4],[data-work=s9],[data-work=s10],[data-work=s65],[data-work=s67],[data-work=s71]){--v-pos:3%}
+ #reader[data-view=verse][data-form=song]:not(.moon) #land .veilLight{
+  --ease:70%;--deep:76%;
+  background:linear-gradient(180deg,transparent calc(var(--cut)*.71),var(--glaze) calc(var(--cut) + 1.27em),var(--light) 70%,var(--glaze) 86%,color-mix(in srgb,var(--wash) 42%,transparent));
+  -webkit-mask-image:linear-gradient(90deg,#000 66%,#000e 87%,#000b 94%,#0004);
+  mask-image:linear-gradient(90deg,#000 66%,#000e 87%,#000b 94%,#0004)
+ }
+ #reader[data-view=verse][data-form=song] #parts{position:relative;isolation:isolate}
+ #reader[data-view=verse][data-form=song] #parts::after{position:absolute;inset:-.14em 0;box-shadow:0 0 0 .45em color-mix(in srgb,var(--wash) 24%,transparent);z-index:-1;content:"";pointer-events:none;background:color-mix(in srgb,var(--wash) 24%,transparent);filter:blur(.34em)}
+ #reader[data-view=verse][data-form=song]:is([data-work=s7],[data-work=s8],[data-work=s70],[data-work=s71],[data-work=s72],[data-work=s12]) #land .veilLight{
+  -webkit-mask-image:radial-gradient(ellipse 52% 23% at 86% 22%,transparent,#000 100%);
+  mask-image:radial-gradient(ellipse 52% 23% at 86% 22%,transparent,#000 100%)
+ }
+}
+
+/* Older in-app browsers may not implement color-mix. Preserve a legible ground. */
+@supports not (color:color-mix(in srgb,black,white)){
+ body[data-reading] #reader{--paper-glow:rgba(249,240,222,.86);--fade-ink:#79685142;--menu:#f6eee1}
+ body[data-reading] #reader:is(.moon,.chamber,.twilight,.ember){--paper-glow:rgba(16,30,46,.87);--fade-ink:#b2c4d442;--menu:#172636}
+ #reader[data-view=verse] #land .veilLight{background:linear-gradient(90deg,var(--paper-glow) 0%,var(--paper-glow) 42%,transparent 73%)!important}
+ #reader[data-view=verse] #under{background:var(--wash)}
+ #reader[data-view=verse] #paper :is(.perform,#leafSource,.line,#creator,#parts button,#foreword),#reader[data-view=verse] #return{color:var(--piece)}
+ #reader[data-view=verse] #poemtitle{text-shadow:0 0 .16em var(--wash)}
+ @media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+  #reader[data-view=verse] #land .veilLight{background:linear-gradient(180deg,transparent calc(var(--cut)*.63),var(--paper-glow) var(--cut),var(--paper-glow))!important}
+ }
+}
+
+/* A still frame remains visible as the browser seeks the first video frame. */
+#reader[data-view=verse] #land #film{background:var(--wash) var(--picture) var(--fx) var(--fy)/cover no-repeat}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-view=verse] #land #film{background-position:var(--phone-x) var(--phone-y)}
+}
+@media(max-width:1024px) and (min-aspect-ratio:901/1000){
+ #reader[data-view=verse][data-work=s11] #land .veilLight{
+  -webkit-mask-image:radial-gradient(ellipse 16% 27% at 48% 28%,transparent,#000 82%);
+  mask-image:radial-gradient(ellipse 16% 27% at 48% 28%,transparent,#000 82%)
+ }
+}
+
+@media(max-width:1024px) and (min-aspect-ratio:901/1000){
+ #reader[data-view=verse][data-work=s11] #parts [aria-pressed=true]{color:color-mix(in srgb,var(--rust) 27%,var(--piece))}
+}
+/* Keep the point of interest above the text in the longer portrait scrolls. */
+@media(max-aspect-ratio:9/10) and (min-height:665px){
+ #reader[data-view=verse][data-form=song]:is([data-work=s11],[data-work=s64]) #land .veilLight{
+  -webkit-mask-image:radial-gradient(ellipse 36% 18% at 54% 24%,transparent,#000);
+  mask-image:radial-gradient(ellipse 36% 18% at 54% 24%,transparent,#000)
+ }
+ #reader[data-view=verse][data-form=song]:is([data-work=s3],[data-work=s6],[data-work=s10],[data-work=s65]) #land .veilLight{
+  -webkit-mask-image:radial-gradient(ellipse 51% 20% at 79% 25%,transparent,#000);
+  mask-image:radial-gradient(ellipse 51% 20% at 79% 25%,transparent,#000)
+ }
+ #reader[data-view=verse][data-form=tang]:is([data-work=t3],[data-work=t8],[data-work=t12],[data-work=t14],[data-work=t15],[data-work=t18],[data-work=t27]) #land .veilLight{
+  background:linear-gradient(180deg,transparent calc(var(--cut)*.81),var(--glaze) calc(var(--cut) + 1.62em),var(--light) 71%,var(--glaze) 87%,color-mix(in srgb,var(--wash) 47%,transparent))
+ }
+}
+
+@media(max-aspect-ratio:9/10) and (max-height:664px){
+ #reader[data-view=verse][data-form=song][data-work] #land .veilLight{
+  -webkit-mask-image:linear-gradient(90deg,#000 89%,#000c);
+  mask-image:linear-gradient(90deg,#000 89%,#000c)
+ }
+}
+
+
+/* Keep the current track in sight without pushing playback controls off screen. */
+#player:not([hidden]){display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
+#player>:not(#playlist){flex:none}
+#playlist{overflow:auto;min-height:0;max-height:min(21.9em,calc(100dvh - var(--bar) - 208px));overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#97735066 transparent}
+#playlist button>span{line-height:1.5;letter-spacing:.02em}
+#playlist small{white-space:nowrap}
+#playlist button.selected{background:linear-gradient(90deg,transparent,#b9652810 25% 66%,transparent)}
+#playlist button:focus-visible{outline-offset:-2px}
+@media(max-width:370px){
+ #player{padding-inline:.93em;font-size:14px}
+ #playlist button{gap:.34em;grid-template-columns:1em 2.42em minmax(0,1fr) 2.2em}
+}
+@media(max-height:532px){#player{padding-block:.5em;font-size:14px}
+ #player .level,#player .less{padding-top:.5em}
+ #playlist{max-height:calc(100dvh - var(--bar) - 143px)}
+}
+@media(max-height:318px){#player:not([hidden]){display:block;overflow:auto}#playlist{max-height:80px}}
+
+
+/* Portrait scrolls. One responsive art file per work, no eager preload. */
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-work=s1]{--upright:url(../scroll/s1.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s10]{--upright:url(../scroll/s10.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s11]{--upright:url(../scroll/s11.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s12]{--upright:url(../scroll/s12.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s2]{--upright:url(../scroll/s2.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s3]{--upright:url(../scroll/s3.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s4]{--upright:url(../scroll/s4.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s5]{--upright:url(../scroll/s5.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s6]{--upright:url(../scroll/s6.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s64]{--upright:url(../scroll/s64.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s65]{--upright:url(../scroll/s65.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s66]{--upright:url(../scroll/s66.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s67]{--upright:url(../scroll/s67.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s68]{--upright:url(../scroll/s68.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s69]{--upright:url(../scroll/s69.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s7]{--upright:url(../scroll/s7.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s70]{--upright:url(../scroll/s70.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s71]{--upright:url(../scroll/s71.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s72]{--upright:url(../scroll/s72.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s8]{--upright:url(../scroll/s8.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=s9]{--upright:url(../scroll/s9.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t1]{--upright:url(../scroll/t1.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t10]{--upright:url(../scroll/t10.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t11]{--upright:url(../scroll/t11.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t12]{--upright:url(../scroll/t12.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t13]{--upright:url(../scroll/t13.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t14]{--upright:url(../scroll/t14.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t15]{--upright:url(../scroll/t15.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t16]{--upright:url(../scroll/t16.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t17]{--upright:url(../scroll/t17.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t18]{--upright:url(../scroll/t18.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t19]{--upright:url(../scroll/t19.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t2]{--upright:url(../scroll/t2.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t20]{--upright:url(../scroll/t20.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t22]{--upright:url(../scroll/t22.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t23]{--upright:url(../scroll/t23.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t24]{--upright:url(../scroll/t24.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t25]{--upright:url(../scroll/t25.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t26]{--upright:url(../scroll/t26.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t27]{--upright:url(../scroll/t27.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t28]{--upright:url(../scroll/t28.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t29]{--upright:url(../scroll/t29.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t3]{--upright:url(../scroll/t3.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t4]{--upright:url(../scroll/t4.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t5]{--upright:url(../scroll/t5.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t6]{--upright:url(../scroll/t6.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t7]{--upright:url(../scroll/t7.webp);--portrait:50% var(--v-pos,11%)}
+ #reader[data-work=t8]{--upright:url(../scroll/t8.webp);--portrait:50% var(--v-pos,11%)}
+ body:not(.onstage) #reader[data-view=verse] #land #sky::before{background-image:var(--upright,var(--picture));background-position:var(--portrait,var(--phone-x) var(--phone-y))}
+}

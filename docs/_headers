@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'
+/sound/*
+  Cache-Control: public, max-age=604800
+/paint/*
+  Cache-Control: public, max-age=86400
+/scroll/*
+  Cache-Control: public, max-age=86400
+/art/*
+  Cache-Control: public, max-age=86400
+/type/*
+  Cache-Control: public, max-age=86400
+/film/*
+  Cache-Control: public, max-age=604800
+/reader/snow.mp4
+  Cache-Control: public, max-age=604800
+/reader/spring.mp4
+  Cache-Control: public, max-age=604800
