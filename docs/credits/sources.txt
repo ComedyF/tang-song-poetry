@@ -1,0 +1,45 @@
+诗境　　唐宋两部选本的文字与声音
+
+底本与篇序
+
+蘅塘退士编《唐诗三百首》，据清光绪十一年重刻《唐诗三百首补注》。
+八卷的正文逐首分列，共 313 首。卷首题总数 310，卷六七言律诗标 50，正文计有 53 首。
+
+朱祖谋（朱孝臧）编《宋词三百首》，据神州国光社本《宋词三百首笺》正编。
+从赵佶《宴山亭》到李清照《浣溪沙》，计 300 阕。附录未收入。
+在任一篇原文中点「选本与出处」，可打开该篇题名所在的影印页。引用页码以 PDF 阅读器的页序为准。
+
+数字录文
+
+古代作品本身已进入公有领域。本站的简体阅读文本依照上述影印本编排，校正了若干误录，调整标点、段落、异文和题序。
+唐诗录文参考 chinese-poetry 项目。MIT 许可及原版权声明随站附于 chinese-poetry-MIT.txt。
+https://github.com/chinese-poetry/chinese-poetry
+
+宋词录文参考维基文库贡献者整理的《宋词三百首》，参校后重排，部分篇目另据纸本录入。源自维基文库的录文及其改编依 CC BY-SA 4.0 共享。
+https://zh.wikisource.org/w/index.php?title=宋詞三百首&oldid=12827569
+https://zh.wikisource.org/w/index.php?title=宋詞三百首&action=history
+https://creativecommons.org/licenses/by-sa/4.0/deed.zh
+
+阅读中的注释、赏析和文学演绎另行编写。原典及延伸资料按篇列出，和「入戏」中的设想相区别。
+简繁检索的部分字表取自 OpenCC，由 opencc-python-reimplemented 0.1.7 提供。本站按所用汉字筛选，补入异体字，合并为浏览器查找表。
+https://github.com/BYVoid/OpenCC
+许可与声明见 OpenCC-Apache-2.0.txt、OpenCC-NOTICE.txt。
+
+插图、地图与文字
+
+配画为生成式插画，服饰、建筑、月相等细节仅供想象。
+地图采用 Natural Earth 的现代自然地理数据，点位表示对读线索，不代表古代疆界。
+https://www.naturalearthdata.com/
+
+使用马善政毛笔楷书及 Noto Serif CJK 的网页字形子集，许可文件随站存放。
+../type/MaShanZheng-OFL.txt
+../type/NotoSerif-LICENSE.txt
+
+音乐
+
+配乐取法传统五声音阶、乐器与诗中声景。每篇选用独立乐句，结合数字编曲、合成音色和现代乐器采样，均为当代新作，不作为唐宋古谱的复原。
+筝声采样来自 Pufermufin，经 XSXB-Band-Samples 切分。笛声起音使用 Gorgoroth6669 的 DiZi Chinese Flute Sample 片段。两项采样采用 CC0 1.0。
+https://freesound.org/people/Pufermufin/sounds/396868/
+https://github.com/sparklecatta-lang/XSXB-Band-Samples/tree/4ce222ecff5f6f1e38470b1e8b22eb31b1a3a040/samples/guzheng
+https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg
+https://creativecommons.org/publicdomain/zero/1.0/

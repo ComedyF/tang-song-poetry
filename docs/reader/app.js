@@ -3,7 +3,7 @@ const views={verse:'原文',notes:'译注',comment:'赏析',story:'故事',atlas
 const labels={people:'人物',map:'地图',year:'年表'};
 const work=()=>lore[piece.id],author=()=>persons[piece.author],period=()=>piece.book==='tang'?'唐':'宋',isSong=()=>piece.book==='song';
 const db=readPref('bookmarks',{}),stateFor=id=>db[id]??{};
-const shortName=a=>a.title+(a.book==='song'?' · '+a.first:'');
+const shortName=pageName;
 let view='verse',mark=-1,scrolls={},mode='people',eventNo=0,tieNo=0,tabBefore='verse',resumeL=null,tracker=null,frame=0,sourcePlace='',inVisit=false;
 function localView(){return $('#'+({verse:'paper',atlas:'atlas'}[view]||'detail'))}
 function stash(refresh=true){
@@ -31,10 +31,18 @@ function capture(){
  tracker=setTimeout(()=>{stash();route()},230)
 }
 function colorStage(){
- const v=work().theme;
+ const v=work().theme,stage=$('#reader'),[x,y]=work().framing||[];
+ if(x){
+  stage.style.setProperty('--art-x',x+'%');
+  stage.style.setProperty('--art-y',y+'%');
+  stage.style.setProperty('--fy',Math.max(24,Math.min(73,50+(y-43)*1.28))+'%')
+ }else for(const prop of ['--art-x','--art-y','--fy'])stage.style.removeProperty(prop);
  document.body.dataset.reading=v;
  $('#reader').dataset.work=piece.id;
  $('#reader').dataset.form=piece.book;
+ $('#reader').dataset.edition=piece.pack?'full':'original';
+ $('#reader').dataset.scene=work().scene||'';
+ $('#reader').dataset.name=piece.title.length>12?'long':piece.title.length>7?'medium':piece.title.length>5?'six':'short';
  $('#reader').style.setProperty('--picture','url("../paint/'+piece.id+'.webp")');
  $('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--wash').trim()||'#f7efe1';
 }
@@ -42,7 +50,7 @@ function updateTrail(){
  const prior=resumeL&&find(resumeL);
  const label=view==='atlas'?(sourcePlace==='shelf'?(current?'回到目录':'回到书架'):'回到'+views[tabBefore]):prior?'返回对读':bookTitle(piece.book);
  $('#return span').textContent=label;
- $('#return b').textContent=view==='atlas'?piece.title:prior?prior.title:isSong()?piece.n>0&&piece.author==='苏轼'?(piece.id==='s63'?'中秋':'苏轼词'):'卷首诸家':'五言绝句';
+ $('#return b').textContent=view==='atlas'?piece.title:prior?prior.title:isSong()?(piece.id==='s63'?'中秋':piece.author+'词'):piece.form;
  $('#return').setAttribute('aria-label',view==='atlas'?label:prior?'返回对读《'+prior.title+'》':'返回'+label+'目录');
  $('#stage').setAttribute('aria-label',piece.author+'《'+piece.title+'》');
  $('#paper').setAttribute('aria-label',piece.title+'原文');
@@ -51,7 +59,7 @@ function updateTrail(){
  $$('#top nav button').forEach(b=>{if(b.id===active||b.dataset.panel===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function partList(){
- return ['上阕','下阕','全词'].map((s,i)=>'<button aria-pressed="'+(i===passage)+'" data-passage="'+i+'">'+s+'</button>').join('')
+ return phraseList(piece).map((s,i)=>'<button aria-pressed="'+(i===passage)+'" data-passage="'+i+'">'+s+'</button>').join('')
 }
 function gate(title='入戏'){
  return '<button class="perform" data-panel="play">'+icon('stageGate')+'<b>'+title+'</b>'+icon('go')+'</button>'
@@ -60,27 +68,47 @@ function renderVerse(){
  const a=piece,w=work();
  $('#poemtitle').textContent=a.title;
  $('#period').textContent=isSong()?'宋词':'唐诗';
- $('#creator').textContent=period()+' · '+a.author;
- $('#parts').hidden=!isSong();
+ $('#creator').textContent=period()+' · '+a.author+(uncertain[a.id]?'＊':'');
+ $('#creator').title=uncertain[a.id]||'查看人物与关系';
+
+ $('#parts').hidden=!a.cuts.length;
+ $('#byline').classList.toggle('many',a.cuts.length>1);
  $('#parts').innerHTML=isSong()?partList():'';
  $('#foreword').hidden=!a.proem;
- const pre=a.proem?(a.id==='s66'?'小序 · 参看另本':a.proem.length>17?'小序':a.proem):'';
+ const pre=a.proem?(a.proem.length>17?'小序':a.proem):'';
  $('#foreword').innerHTML=a.proem?'<button data-panel="prelude">'+'<span>'+esc(pre)+'</span>'+icon('down','small')+'</button>':'';
- if(a.proem&&isSong()&&passage===2){
-  $('#foreword').innerHTML='<details '+(a.id!=='s66'?'open':'')+'><summary>'+(a.id==='s66'?'小序 · 另本':'题序')+'</summary><p>'+esc(a.proem)+'</p></details>'
+ if(a.proem&&isSong()&&a.cuts.length&&fullVerse()){
+  $('#foreword').innerHTML='<details open><summary>题序</summary><p>'+esc(a.proem)+'</p></details>'
  }
  const lines=w.lines.map(([t],i)=>{
-  if(isSong()&&passage!==2&&(passage===1?i<w.half:i>=w.half))return '';
+  if(!partAt(i))return '';
   let soft=esc(t);
-  if(t.length>11)soft=t.split(/(?<=[，！？。])/u).filter(Boolean).map(x=>'<span class="phrase">'+esc(x)+'</span>').join('<wbr>');
-  return '<button class="line'+(mark===i?' chosen':'')+(i===w.half&&passage===2?' break':'')+'" data-line="'+i+'" aria-label="'+esc(t)+' 查看本句译注" title="查看本句译注"><span>'+soft+'</span></button>'
+  if(t.length>11||a.pack&&!isSong())soft=t.split(/(?<=[，！？。；：])/u).filter(Boolean).map(x=>'<span class="phrase">'+esc(x)+'</span>').join('<wbr>');
+  return '<button class="line'+(mark===i?' chosen':'')+(a.cuts.includes(i)&&fullVerse()?' break':'')+'" data-line="'+i+'" aria-label="'+esc(t)+' 查看本句译注" title="查看本句译注"><span>'+soft+'</span></button>'
  }).join('');
  $('#verse').innerHTML=lines;
- $('#paper').className=isSong()?'long':'';
- $('#paper').classList.toggle('complete',passage===2&&isSong());
+ $('#paper').className=isSong()?'long':a.pack?(w.lines.length<=2?'couplets':'long metered'):'';
+ $('#paper').classList.toggle('roomy',!isSong()&&!!a.pack&&w.lines.length>=5);
+ $('#paper').classList.toggle('even',!isSong()&&!!a.pack&&w.lines.every(([t])=>/^[^，。！？]{5,7}[，。！？][^，。！？]{5,7}[，。！？]$/u.test(t)));
+ $('#paper').classList.toggle('complete',!!a.cuts.length&&fullVerse());
  $('#leafSource').textContent='选本与出处';
+ frameText();
  $('#quickAct').title=$('#leafActions .perform').title='入戏 · '+w.act[0]+'，三幕独白';
  $('#leafActions .perform').setAttribute('aria-label','入戏 · '+w.act[0]+'，三幕独白');
+}
+// Navigation can change the page twice before the intersection callback runs.
+function markEntrance(){
+ if(!piece||view!=='verse'||darkening())return;
+ const rect=$('#leafActions .perform').getBoundingClientRect(),frame=$('#paper').getBoundingClientRect();
+ const overlap=Math.max(0,Math.min(frame.bottom,rect.bottom)-Math.max(frame.top,rect.top));
+ $('#quickAct').hidden=rect.height>0&&overlap>rect.height*.96
+}
+function frameText(){
+ markEntrance();
+ const reader=$('#reader');
+ if(!piece?.pack||view!=='verse')return;
+ const paper=$('#paper'),top=$('#headline').getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop;
+ reader.style.setProperty('--breath',Math.max(0,Math.round(top)-13)+'px')
 }
 function writeVerse(i,allowReturn=false){
  if(i<0||i>=work().lines.length)return;
@@ -90,11 +118,11 @@ function writeVerse(i,allowReturn=false){
  $$('#verse .line').forEach(b=>b.classList.toggle('chosen',Number(b.dataset.line)===i));
  navigate('notes',{jump:true});
 }
-function syncHalf(){if(isSong()&&mark>=0&&passage!==2)passage=mark>=work().half?1:0}
+function syncHalf(){if(mark>=0&&!fullVerse())passage=whichPart(mark)}
 function switchHalf(one){
- if(!piece||!isSong())return;
- passage=one;if(mark>=0&&passage!==2&&(mark<work().half)!==(passage===0))mark=-1;
- scrolls.verse=0;delete scrolls.notes;renderVerse();$('#paper').scrollTop=0;
+ if(!piece||!phraseList(piece)[one])return;
+ passage=one;if(mark>=0&&!partAt(mark))mark=-1;
+ scrolls.verse=0;delete scrolls.notes;renderVerse();$('#paper').scrollTop=0;markEntrance();
  stash();route();$('#parts [data-passage="'+one+'"]')?.focus({preventScroll:true})
 }
 function bringIntoView(container,child,center=false){
@@ -105,8 +133,14 @@ function bringIntoView(container,child,center=false){
   container.scrollTop+=b.top-a.top-(center?(a.height-b.height)/2:safe);
  else if(b.height>=a.height-2*safe)container.scrollTop+=b.top-a.top-safe
 }
+function editionPage(key){
+ const match=/^pg([ST][0-9]+)-([0-9]+)$/.exec(key);
+ if(!match||!facsimiles[match[1]])return;
+ const [name,path]=facsimiles[match[1]];
+ return [name+' · 影印第 '+match[2]+' 页',path+match[2]]
+}
 function citeLink(key){
- let item=citations[key];if(!item)return '';
+ const item=citations[key]||editionPage(key);if(!item)return '';
  return '<a class="cite" href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+esc(item[0])+icon('arrow','small')+'</a>'
 }
 function refs(keys){return '<div class="citations">'+[...new Set(keys)].map(citeLink).join('')+'</div>'}
@@ -123,15 +157,16 @@ function passageLink(){
  return '<div class="retake"><button data-restore="verse">'+icon('back','small')+'回到原文</button><button data-panel="source">选本与出处 '+icon('arrow','small')+'</button></div>'
 }
 function renderNotes(){
- const w=work(),sing=isSong();
+ const w=work(),partsList=phraseList(piece).slice(0,-1),starts=piece.cuts.length?[0,...piece.cuts]:[];
  let parts=w.lines.map(([s,t,n],i)=>{
-  const second=i===w.half;
+  const section=starts.indexOf(i);
   const point=n.indexOf('：');
-  return (sing&&(i===0||second)?engraved(i===0?'上阕':'下阕'):'')+
+  return (section>=0?engraved(partsList[section]):'')+
   '<section id="gloss'+i+'" class="gloss'+(i===mark?' current':'')+'" data-row="'+i+'"><button class="lemma" data-toverse="'+i+'" title="回到这一句原文">'+esc(s)+icon('arrow','small')+'</button><p>'+t+'</p><div class="word"><b>'+n.slice(0,point)+'</b>'+n.slice(point+1)+'</div><div class="glossAction"><button data-askline="'+i+'">'+icon('star','small')+'问这一句</button>'+
   '<button data-toverse="'+i+'">回原文 '+icon('go','small')+'</button></div></section>'
  }).join('');
- return '<div class="hanging"><h2>逐句译注</h2>'+(sing?'<div><button data-gloss="0">上阕</button><button data-gloss="'+w.half+'">下阕</button></div>':'')+'</div>'+parts+'<div class="endlinks"><button data-view="comment">继续读赏析 '+icon('go')+'</button></div>'
+ const jumps=starts.map((idx,j)=>'<button data-gloss="'+idx+'">'+partsList[j]+'</button>').join('');
+ return '<div class="hanging'+(starts.length>2?' many':'')+'"><h2>逐句译注</h2>'+(jumps?'<div>'+jumps+'</div>':'')+'</div>'+parts+'<div class="endlinks"><button data-view="comment">继续读赏析 '+icon('go')+'</button></div>'
 }
 function detailBody(){
  const w=work(),a=piece,b=author();
@@ -158,7 +193,7 @@ function navigate(tab,opt={}){
  if(opt.mode)mode=opt.mode;
  if(!labels[mode])mode='people';
  const w=work();
- if(view==='notes'&&isSong()&&passage===1&&mark<0&&scrolls.notes==null)opt.start=w.half;
+ if(view==='notes'&&partHead()>0&&mark<0&&scrolls.notes==null)opt.start=partHead();
  inVisit=true;
  document.body.dataset.view=tab;
  $('#reader').dataset.view=tab;
@@ -178,6 +213,7 @@ function navigate(tab,opt={}){
     else bringIntoView(area,target,true)
    }}
  }
+ if(tab==='verse')markEntrance();
  if(tab==='atlas'&&(opt.reset||old!==tab))area.scrollTop=scrolls.atlas||0;
  if(!reduced&&tab!=='verse'&&tab!=='atlas')area.animate([{opacity:.1,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
  if(tab==='atlas')playFilm(false);else playFilm(motion);
@@ -201,7 +237,7 @@ function atlasTab(which){
 function startPlate(){
  const a=piece,w=work(),vid=$('#film');
  vid.onloadedmetadata=null;vid.pause();vid.hidden=!a.score;$('#sky').hidden=!!a.score;motion=!reduced;
- $('#reader').className=w.theme;
+ $('#reader').className=a.pack&&w.theme==='moon'?'twilight':w.theme;
  colorStage();
  if(a.score){
   vid.muted=vid.defaultMuted=vid.loop=vid.playsInline=true;vid.preload='auto';
@@ -215,6 +251,8 @@ function startPlate(){
 }
 function goPiece(id,opt={}){
  const a=find(id);if(!a||art.speed)return;
+ cancelOpening();
+ if(!lore[id])return openReading(a,opt);
  clearTimeout(tracker);
  const prev=piece;
  if(prev){stash();if(!opt.pop)route()}
@@ -225,15 +263,14 @@ function goPiece(id,opt={}){
  sourcePlace=opt.fromHome?'shelf':'';
  piece=a;const T=a.book==='tang',w=work();
  const back=opt.resume?stateFor(id):opt;
- view=views[back.view]?back.view:'verse';
- passage=(!T&&[0,1,2].includes(back.passage))?back.passage:a.id==='s63'?1:0;
+ view=Object.hasOwn(views,back.view)?back.view:'verse';
+ passage=Number.isInteger(back.passage)&&phraseList(a)[back.passage]?back.passage:a.id==='s63'?1:0;
  mark=Number.isInteger(back.mark)&&w.lines[back.mark]?back.mark:-1;syncHalf();
- scrolls={...(back.scrolls||{})};mode=labels[back.mode]?back.mode:'people';
+ scrolls={...(back.scrolls||{})};mode=Object.hasOwn(labels,back.mode)?back.mode:'people';
  eventNo=Number.isInteger(back.eventNo)?back.eventNo:(a.id==='s71'?2:0);tieNo=back.tieNo===1?1:0;
  tabBefore=views[back.tabBefore]&&back.tabBefore!=='atlas'?back.tabBefore:'verse';
  const leaf=$('#reader');leaf.dataset.view=view;leaf.hidden=false;
- const ep=Math.floor(leaves[a.book].indexOf(a)/6);
- page[a.book]=ep;writePref('catalog',page);
+ setFolio(a.book,a.folio);
  if(current&&current!==a.book){current=a.book;document.body.dataset.open=current;art.which=T?0:1;art.repaint()}
  if(current)renderList();
  $('#scroll').hidden=true;$('#scroll').inert=true;$('#diptych').inert=true;
@@ -256,7 +293,7 @@ function nextJumpBack(){
  hidePiece(true,true)
 }
 function hidePiece(focus=true,forceBook=false,pop=false){
- if(!piece)return;
+ cancelOpening();if(!piece)return;
  const a=piece;
  clearTimeout(tracker);stash();
  hidePlayer();hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
@@ -291,7 +328,7 @@ function getDeep(){
  const id=q.get('poem');if(!find(id))return;
  let view=q.get('view')||'verse',mode=q.get('at')||'people';
  if(labels[view]){mode=view;view='atlas'}
- goPiece(id,{view,mode,mark:Number(q.get('line'))-1,passage:q.has('part')?Number(q.get('part')):null,direct:true,silent:true,act:Math.min(3,Math.max(0,Number(q.get('act'))||0)),ask:q.has('ask')})
+ return goPiece(id,{view,mode,mark:Number(q.get('line'))-1,passage:q.has('part')?Number(q.get('part')):null,direct:true,silent:true,act:Math.min(3,Math.max(0,Math.trunc(Number(q.get('act')))||0)),ask:q.has('ask')})
 }
 function eventClick(e){
  const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -313,12 +350,14 @@ function eventClick(e){
  if(d.view||d.restore){const t=d.view||d.restore;if(t==='notes'&&view==='verse'&&mark<0)delete scrolls.notes;return navigate(t,{jump:mark>=0&&['notes','verse'].includes(t),reset:!d.restore&&t!==view&&t!=='verse'&&t!=='notes'})}
 }
 function escKey(){
+ cancelOpening();
  if(!$('#drawer').hidden)hideDrawer();else if(!$('#theatre').hidden)endPlay();
  else if(!$('#player').hidden){hidePlayer();$('#cue').focus({preventScroll:true})}
  else if(piece)nextJumpBack();
  else if(current)foldBook()
 }
 function keys(e){
+ if(e.target.id==='jumpSection'&&e.key!=='Escape')return;
  if(e.key==='Escape'){e.preventDefault();escKey();return}
  const modal=!$('#drawer').hidden?$('#sheet'):!$('#theatre').hidden?$('#theatre'):!$('#player').hidden?$('#player'):null;
  if(modal){
@@ -336,13 +375,17 @@ function keys(e){
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.repeat||art.speed||e.target.matches('textarea,input,select'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   const d=e.key==='ArrowLeft'?-1:1;e.preventDefault();
-  if(piece&&view==='atlas'){const end=timeline().length-1;chooseTime(Math.max(0,Math.min(end,eventNo+d)))}
+  if(piece&&view==='atlas'){if(mode==='people')chooseTie(Math.max(0,Math.min(edges().length-1,tieNo+d)));else chooseTime(Math.max(0,Math.min(timeline().length-1,eventNo+d)))}
   else if(piece)nextLeaf(d);else if(current)flipPage(d);else $$('[data-book]')[d===1?1:0].focus()
  }
  if(e.key==='/'){e.preventDefault();panel('search')}
 }
 function wire(){
  music.prepare();updatePrefMotion(reduced);
+ if('ResizeObserver' in window){
+  const fit=new ResizeObserver(()=>frameText());
+  for(const el of $$('#paper,#verse,#headline,#byline,#foreword'))fit.observe(el)
+ }
  $('#still').onchange=e=>{writePref('still',e.target.checked);updatePrefMotion(e.target.checked)};
  reducedQuery.addEventListener?.('change',e=>{if(readPref('still',null)===null)updatePrefMotion(e.matches)});
  art=new PageArt({mutedMotion:()=>reduced,done:rollComplete,beat:t=>music.ticker(t)});
@@ -350,10 +393,7 @@ function wire(){
  $$('[data-home]').forEach(b=>b.onclick=goHome);
  $('#closebook').onclick=foldBook;$('#earlier').onclick=()=>flipPage(-1);$('#later').onclick=()=>flipPage(1);
  if('IntersectionObserver' in window){
-  const pinnedEntry=new IntersectionObserver(items=>{
-   const last=items.at(-1);
-   $('#quickAct').hidden=last.intersectionRatio>.96;
-  },{root:$('#paper'),threshold:[0,.96,.98,1]});
+  const pinnedEntry=new IntersectionObserver(markEntrance,{root:$('#paper'),threshold:[0,.96,.98,1]});
   pinnedEntry.observe($('#leafActions .perform'));
  }
  $('#moving').onclick=()=>updateMotion(!motion);
@@ -369,7 +409,7 @@ function wire(){
  document.addEventListener('click',eventClick);document.addEventListener('keydown',keys);
  window.addEventListener('pagehide',()=>stash());
  window.addEventListener('popstate',e=>{
-  const r=e.state;hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
+  cancelOpening();const r=e.state;hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
   if(r?.sj&&r.id){goPiece(r.id,{...r,pop:true});return}
   if(piece)hidePiece(true,false,true);else getDeep()
  });
@@ -378,12 +418,32 @@ function wire(){
  $('#scroll').addEventListener('touchstart',e=>{const a=e.touches[0];contact=e.touches.length===1?[a.clientX,a.clientY]:null},{passive:true});
  $('#scroll').addEventListener('touchend',e=>{if(!contact||!e.changedTouches.length)return;const a=e.changedTouches[0],dx=a.clientX-contact[0],dy=a.clientY-contact[1];if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4)flipPage(dx<0?1:-1);contact=null},{passive:true});
  const plates=['tang','song'].map(n=>{let img=new Image();img.src='art/'+n+'.webp';return img});
+ const direct=routeInit();
  const ready=[...plates,$('#book')].map(p=>p.decode().catch(()=>{}));
- Promise.all([...ready,document.fonts.ready]).then(()=>{document.body.classList.add('ready');art.resize();if(!music.hardOff&&!piece)music.load('home').catch(()=>{})});
- routeInit();poemLights()
+ Promise.all([...ready,document.fonts.ready,direct]).then(()=>{document.body.classList.add('ready');art.resize();if(!music.hardOff&&!piece&&!navigator.connection?.saveData)music.load('home').catch(()=>{})});
+ poemLights()
 }
-function routeInit(){if(new URL(location.href).searchParams.has('poem'))getDeep();else route()}
+function routeInit(){if(new URL(location.href).searchParams.has('poem'))return getDeep();else route()}
 
+// Very slow washes behind the moving foreground. Seed and breathing pace follow the current piece.
+function paintAtmosphere(ctx,scene,t,seed,w,h,portrait){
+ const reach=portrait?.58:.7,top=portrait?.20:.38;
+ ctx.save();ctx.globalCompositeOperation='screen';
+ if(['haze','mistRain','frost','glow','water','sand','moon','pond'].includes(scene)){
+  let gold=scene==='glow'||scene==='sand';
+  const c=gold?'255,180,99':scene==='moon'?'156,202,255':'223,238,249';
+  for(let i=0;i<5;i++){
+   const k=seed+i*4,f=frac(rnd(k)+t*(.008+rnd(k+3)*.009)),y=top+.045*Math.sin(.35*t+k)+rnd(k+45)*.28;
+   gleam(ctx,(f*1.48-.18)*w,h*y,w*(.16+.25*rnd(k+56)),c,(scene==='haze'?.155:.105)*Math.sin(Math.PI*f),.05+.16*rnd(i+k))
+  }
+ }
+ if(scene==='lamps'||scene==='moon'||scene==='sun'||scene==='glow'){
+  const r=scene==='lamps',blue=scene==='moon',x=w*(reach+(rnd(seed)-.5)*.16),y=h*(top-.1+rnd(seed+1)*.16);
+  const pulse=r?.08+.041*Math.sin(t*3.6+seed)+.019*Math.sin(t*9):.11+.052*Math.sin(.50*t+seed);
+  gleam(ctx,x,y,Math.min(w,h)*.52,blue?'177,213,255':'255,188,102',pulse,.86)
+ }
+ ctx.restore()
+}
 function poemLights(){
  const can=$('#dust');
  const upright=matchMedia('(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px)');
@@ -398,6 +458,7 @@ function poemLights(){
   s8:'catkins',s9:'petals',s10:'moon',s11:'petals',s12:'petals',s64:'catkins',
   s65:'water',s66:'stars',s67:'moon',s68:'catkins',s69:'water',s70:'rain',s71:'moon',s72:'red'
  };
+ const movingScenes={云:'haze',兰:'petals',关:'sand',塞:'sand',山:'haze',帆:'water',星:'stars',春:'petals',晨:'sun',暮:'glow',月:'moon',松:'bamboo',林:'bamboo',柳:'catkins',梅:'plum',殿:'glow',水:'water',江:'water',沙:'sand',涛:'water',溪:'water',潮:'water',灯:'lamps',烛:'lamps',燕:'catkins',秋:'autumn',竹:'bamboo',舟:'water',船:'water',花:'petals',草:'haze',荷:'pond',菊:'autumn',酒:'glow',钟:'haze',雁:'haze',雨:'rain',雪:'snow',雾:'haze',霜:'frost',露:'frost',风:'gust'};
  function hearth(stove,s,portrait){
   // The hearth and tea cups are painted at different coordinates in the two scrolls.
   const ratio=portrait?618/1254:1254/618, sw=Math.max(W,H*ratio),sh=sw/ratio;
@@ -441,16 +502,20 @@ function poemLights(){
   }
   ctx.clearRect(0,0,W,H);
   const portrait=upright.matches;
-  const scene=act?'sun':(piece.id==='t4'&&portrait?'drizzle':scenes[piece.id]);
+  let scene=scenes[piece.id]||movingScenes[work().scene]||'sun';
+  if(scene==='rain'&&piece.pack&&!/骤|急|狂|暴|大雨|夜雨|雷/.test(piece.poem))scene='mistRain';
+  if(act)scene=piece.pack?scene:'sun';
+  else if(piece.id==='t4'&&portrait)scene='drizzle';
   const seed=(piece.book==='song'?313:251)+parseInt(piece.id.slice(1),10)*.17;
-  const rain=scene==='rain'||scene==='drizzle',fine=scene==='drizzle';
+  const fine=scene==='drizzle'||scene==='mistRain',rain=scene==='rain'||fine;
   const leaf=scene==='bamboo'||scene==='autumn'||scene==='red';
-  const flower=scene==='petals',floss=scene==='catkins',snow=scene==='snow';
+  const flower=scene==='petals'||scene==='plum',floss=scene==='catkins',snow=scene==='snow'||scene==='frost';
   const kitchen=scene==='stove'||scene==='kitchen';
-  const tiny=scene==='stars',wave=scene==='water';
+  const tiny=scene==='stars',wave=scene==='water'||scene==='pond';
   if(kitchen&&view==='verse')hearth(scene==='stove',s,portrait);
-  const n=act?10:rain?(fine?112:92):snow?57:floss?31:flower?16:leaf?14:kitchen?7:wave?37:24;
+  const n=act?10:scene==='frost'?33:scene==='sand'?61:scene==='gust'?24:scene==='lamps'?25:scene==='haze'?19:rain?(fine?112:92):snow?57:floss?31:flower?16:leaf?14:kitchen?7:wave?37:24;
   const wind=.62*Math.sin(.73*s+seed)+.28*Math.sin(.94*s+.85);
+  if(piece.pack&&!act)paintAtmosphere(ctx,scene,s,seed,W,H,portrait);
   for(let i=0;i<n;i++){
    const r=rnd(i+seed),c=rnd(i*7.1+34+seed),v=rnd(i*73.2+.23+seed);
    const speed=rain?(fine?.354:.62):snow?.071:floss?.038:leaf||flower?.057:.023;
@@ -463,16 +528,16 @@ function poemLights(){
     const len=(fine?9:17)*(.63+v),dx=len*(fine?.12:.366);
     const a=(.085+.37*r)*ease;
     line(ctx,[x,y,x-dx,y+len],'rgba(255,252,221,'+a+')',.55+.69*v);
-    if(fine&&piece.id!=='t4'&&i%9===0)petal(ctx,x,y,.44*k,u*7+i,3*u+i,ease*.76);
+    if(scene==='drizzle'&&piece.id!=='t4'&&i%9===0)petal(ctx,x,y,.44*k,u*7+i,3*u+i,ease*.76);
    }else if(snow||floss){
-    const f=floss?.64:.9;
+    const f=floss?.64:scene==='frost'?.49:.9;
     ctx.save();ctx.translate(x,y+(floss?Math.sin(6*u+i+s)*16:0));
     ctx.globalAlpha=(.36+.59*r)*ease*f;
     if(floss){ctx.rotate(s+i);gleam(ctx,0,0,7*k,'255,255,239',.72);line(ctx,[-3*k,-1.4*k,0,1,3*k,-2*k],'#fff9e6',.86)}
-    ctx.fillStyle=floss?'#fffaeb':'#f6fbff';ctx.beginPath();ctx.arc(0,0,(floss?1.31:2.72)*k,0,TAU);ctx.fill();
+    ctx.fillStyle=floss?'#fffaeb':'#f6fbff';ctx.beginPath();ctx.arc(0,0,(floss?1.31:scene==='frost'?1.12:2.72)*k,0,TAU);ctx.fill();
     ctx.restore()
    }else if(flower){
-    petal(ctx,x,y,.75*k,Math.sin(8*u+i)*1.13+u*4.5,13*u+i,ease*(.48+.43*v))
+    petal(ctx,x,y,(scene==='plum'?.57:.75)*k,Math.sin(8*u+i)*1.13+u*4.5,13*u+i,ease*(.48+.43*v))
    }else if(leaf){
     ctx.save();ctx.translate(x,y);ctx.rotate(s*(.47+.3*v)+i+Math.sin(i+u*7));
     const slim=scene==='bamboo';
@@ -481,6 +546,12 @@ function poemLights(){
     ctx.fillStyle=slim?(c>.43?'#c9bd61':'#72804b'):scene==='red'?(c>.56?'#d64b2a':'#a63228'):(c>.49?'#e9a445':'#da843c');
     ctx.beginPath();ctx.moveTo(-1,.29);ctx.quadraticCurveTo(-.15,-1.61,1,0);ctx.quadraticCurveTo(.43,.97,-1,.29);ctx.fill();
     ctx.restore()
+   }else if(scene==='sand'||scene==='gust'){
+    const side=piece.n%2===0?u:1-u;
+    const sx=W*side,sy=H*(.04+.86*r+.024*Math.sin(s+c*7)+.12*u);
+    const colour=scene==='sand'?'239,186,104':'233,230,208';
+    gleam(ctx,sx,sy,8*k,colour,.21*ease,.24);
+    line(ctx,[sx-4*k,sy-k*.5,sx+5*k,sy+.4*k],'rgba('+colour+','+.54*ease*v+')',.56+k*.37);
    }else if(wave){
     const fall=.5+.5*Math.sin(i*4.2+s*(.8+v*1.3)),ym=H*(portrait?.265+.42*c:.59+.25*c);
     const xm=W*(portrait?.11+.68*r:.38+.57*r)+Math.sin(.77*s+i)*5;
@@ -491,7 +562,7 @@ function poemLights(){
     const cx=tiny?W*r:x,cy=tiny?H*c*(portrait?.126:.28):H-y;
     const v1=(.5+Math.sin(s*(1.1+v)+i*45)*.48);
     const bright=(tiny?.84:.4)*(tiny?1:ease)*v1;
-    const color=(tiny||scene==='moon')?'222,238,255':'255,218,137';
+    const color=(tiny||scene==='moon'||scene==='haze')?'222,238,255':scene==='lamps'?'255,171,83':'255,218,137';
     gleam(ctx,cx,cy,(tiny?3.5:8)*k,color,bright);
     ctx.fillStyle='rgba('+color+','+unit(bright*(tiny?1.1:1.65))+')';
     ctx.beginPath();ctx.arc(cx,cy,(tiny?1.18:1.72)*k,0,TAU);ctx.fill()

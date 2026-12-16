@@ -76,9 +76,9 @@ function hideDrawer(focus=true){
  drawerFocus=null
 }
 function libraryCard(a){
- const d=db[a.id],w=lore[a.id],line=d&&w.lines[d.mark];
+ const d=db[a.id],w=lore[a.id],line=d&&(w?.lines[d.mark]?.[0]||a.poem.split(/\n+/)[d.mark]),part=d&&phraseList(a)[d.passage];
  return '<button class="pick shelfItem" data-resume data-poem="'+a.id+'"><b>'+esc(shortName(a))+'</b><span>'+a.author+'</span>'+icon('arrow')+
- '<small>'+((d?views[d.view]:'原文')||'原文')+(a.book==='song'&&d?' · '+['上阕','下阕','全词'][d.passage]:'')+(line?'　'+esc(line[0]):'')+'</small></button>'
+ '<small>'+((d?views[d.view]:'原文')||'原文')+(part?' · '+part:'')+(line?'　'+esc(line):'')+'</small></button>'
 }
 function study(){
  stash();
@@ -87,27 +87,44 @@ function study(){
   const count=leaves[book].filter(a=>db[a.id]||recent.includes(a.id)),n=count.length,total=leaves[book].length;
   return '<div class="extent"><label>'+bookTitle(book)+'</label><span>已读 '+n+' / '+total+'</span><i><b style="width:'+(n/total*100)+'%"></b></i></div>'
  }).join('');
- return '<small>试读篇目 · 阅读位置与收藏仅保存在本机浏览器</small>'+progress+
+ return '<small>阅读位置与收藏仅保存在本机浏览器</small>'+progress+
  (recent.length?'<h3>接着读</h3>'+group(recent.slice(0,1)):'')+
  '<h3>收藏 · '+pinned.length+'</h3>'+group(pinned,'点诗词页的书签，可将这一篇收入书房。')+
  '<h3>最近读过</h3>'+group(recent,'还没有阅读记录。')
 }
-const editions={
- tang:'https://upload.wikimedia.org/wikipedia/commons/0/00/NLC892-GBZX0301013034-258929_唐詩三百首補注_八卷_第4冊.pdf#page=',
- song:'https://upload.wikimedia.org/wikipedia/commons/7/7c/NLC416-09jh004226-41027_宋詞三百首箋.pdf#page='
+const uncertain={
+ s1023:'选本署晏殊。笺中另记冯延巳、欧阳修两种署名。',
+ s1036:'选本署欧阳修，此词作者另有异说。',
+ s1053:'笺本题王安国。也有传本署其兄王安石。',
+ s1060:'笺本署晏几道。另有词籍署王观。',
+ s1091:'此词排在秦观名下。原笺指出《草堂诗余》未署作者，作者存疑。',
+ s1098:'笺本署赵令畤。此词也有归刘弇的说法。',
+ s1153:'依原书列于汪藻名下。另有署苏过的传本。',
+ s1156:'选本署李邴。另有署晁冲之的传本。',
+ s1164:'编次在李甲名下。原笺认为应从《花庵词选》署李重元。',
+ s1174:'选本题岳飞。这阕词的归属有争论。',
+ s1268:'选本题黄公绍，另有词籍作无名氏。',
+ t1313:'沿用选本署名杜秋娘。杜牧诗序记她唱过《金缕衣》，作者另有争议。'
 };
-function bookLink(){
- let no=isSong()?piece.id==='s63'?108:3:piece.id==='t9'?3:piece.id==='t21'?7:2;
- return '<a class="cite" href="'+editions[piece.book]+no+'" target="_blank" rel="noopener noreferrer">'+(isSong()&&piece.id!=='s63'?'查看选本目录影印':'打开底本影印')+icon('arrow','small')+'</a>'
+function editionNotice(a){
+ return uncertain[a.id]?'<p class="noteAbout">＊'+uncertain[a.id]+'</p>':''
 }
 function sourcePanel(){
- let is=isSong(),a=piece;
- return '<h3>'+esc(shortName(a))+'　'+a.author+'</h3>'+
- '<p>'+(is?'朱祖谋编《宋词三百首》。试读先收卷首十二阕及苏轼十阕，两组分别编号。目录开头及《水调歌头》参看神州国光社《宋词三百首笺》影印本。其余试读词文参照维基文库本，简体标点供阅读，仍待逐篇覆核。':'蘅塘退士编《唐诗三百首》。试读卷七五言绝句，自王维《鹿柴》至《哥舒歌》。次序与题名参看清光绪十一年重刻《唐诗三百首补注》第四册第 2 至 9 页。简体字、现代标点供阅读，个别异文见本篇「故事」。')+'</p>'+
- bookLink()+(is?'<a class="cite" href="https://zh.wikisource.org/wiki/宋詞三百首" rel="noopener noreferrer" target="_blank">《宋词三百首》公开文本 '+icon('arrow','small')+'</a>':'')+
- (a.id==='s66'?'<p>所据选读本略去小序，另录《白香词谱笺》所见《洞仙歌》题序供参读。</p>':'')+
- '<h3>本篇资料</h3>'+refs(work().refs.concat(author().refs))+
- '<h3>文字与配乐</h3><small>译注与赏析为试读稿，入戏台词是文学演绎。曲目《'+trackList[songOf(a)].title+'》每轮 '+trackList[songOf(a)].sec+' 秒，基于传统音色与音程新作。画面按作品意境创作。</small>'
+ const a=piece,w=work(),is=isSong(),tune=trackList[songOf(a)];
+ const origin=is?'朱祖谋（朱孝臧）编《宋词三百首》，据神州国光社本《宋词三百首笺》正编。':'蘅塘退士编《唐诗三百首》，据清光绪十一年重刻《唐诗三百首补注》八卷本。';
+ const summary=is?'依选本作者次序，从赵佶《宴山亭》读到李清照《浣溪沙》，正编共 300 阕。卷后附录不计入。':'卷首目次题“共三百一十首”。卷六七言律诗标 50 首，从《黄鹤楼》至《贫女》按正文逐首计为 53 首。依书中次序逐首收录，组诗分列，全书实收 313 首。';
+ const location=(is?'正编':chapterName(a)+' · '+a.form)+'　／　第 '+a.n+(is?' 阕':' 首');
+ const links=is?['pgS3-3','pgS3-429']:['pgT51-10','pgT49-33','pgT49-61'];
+ const key=w.refs[0];
+ return '<h3>'+esc(pageName(a))+'　'+a.author+'</h3><div class="sourceNo">'+location+'</div>'+editionNotice(a)+
+ '<p>'+origin+'</p>'+citeLink(key)+
+ '<small>链接定位到题名所在影页。长篇可往后翻。若浏览器从封面打开，请输入上方的 PDF 页码。</small>'+
+ (a.id==='s1292'?'<p>“雕弓射柳”的“射”字影印欠清，参照通行文本补读。</p>':'')+
+ '<h3>文字与配乐</h3><p>原作以简体字、现代标点分段，题序和异文参校其他传本。点击诗句可看译注。赏析是一家之读，“入戏”是文学演绎。</p>'+
+ '<p>《'+esc(tune.title)+'》每轮 '+tune.sec+' 秒。依本篇意境编曲，取法传统乐器与音程，为当代新作。</p>'+
+ '<h3>本篇资料</h3>'+refs([...new Set([...w.refs,...author().refs])].filter(k=>k!==key))+
+ '<details class="edition"><summary>选本与计数说明</summary><p>'+summary+'</p>'+refs(links)+
+ '<p>篇序与题名按影印本整理。原作文字还参考'+(is?'<a href="https://zh.wikisource.org/w/index.php?title=宋詞三百首&amp;oldid=12827569" target="_blank" rel="noopener noreferrer">维基文库《宋词三百首》</a>':'<a href="https://github.com/chinese-poetry/chinese-poetry" target="_blank" rel="noopener noreferrer">chinese-poetry 数字文本</a>')+'。检索兼收部分异文。</p><a class="cite" href="credits/sources.txt" target="_blank" rel="noopener noreferrer">录文、插图与配乐来源'+icon('arrow','small')+'</a></details>'
 }
 function panel(name){
  if(art?.speed)return;
@@ -122,12 +139,12 @@ function panel(name){
  $('#sheetTitle').innerHTML=(name==='ask'?icon('star'):'')+titles[name];
  const inner=$('#inner');
  if(name==='search'){
-  inner.innerHTML='<input type="search" id="query" placeholder="篇名、作者或半句诗" autocomplete="off" aria-label="搜索本站选读"><div id="results" aria-live="polite"></div><small>试读范围　唐诗 29 首 · 宋词 22 首</small>';lookup('');
+  inner.innerHTML='<input type="search" id="query" placeholder="篇名、作者或半句诗" autocomplete="off" aria-label="查找两部选本中的作品"><div id="results" aria-live="polite"></div><small>唐诗 313 首 · 宋词 300 阕</small>';lookup('');
   $('#query').oninput=e=>lookup(e.target.value);$('#query').focus({preventScroll:true});return
  }
  if(name==='study')inner.innerHTML=study();
  if(name==='source')inner.innerHTML=sourcePanel();
- if(name==='prelude')inner.innerHTML='<h3>'+piece.title+' · '+piece.author+'</h3><p>'+esc(piece.proem)+'</p>'+(piece.id==='s66'?'<small>选读文本略去此序。这里另录《白香词谱笺》传本供参读。</small>'+citeLink('dongxian'):'')+'<button class="inText" data-panel="source">选本与出处 '+icon('arrow','small')+'</button>';
+ if(name==='prelude')inner.innerHTML='<h3>'+piece.title+' · '+piece.author+'</h3><p>'+esc(piece.proem)+'</p>'+(piece.id==='s66'?'<small>小序见《宋词三百首笺》。下方另附一份传本供参看。</small>'+citeLink('dongxian'):'')+'<button class="inText" data-panel="source">选本与出处 '+icon('arrow','small')+'</button>';
  if(name==='ask'){ask();return}
  $('#dismiss').focus({preventScroll:true})
 }
@@ -160,10 +177,10 @@ const customAnswers={
   [/空山|人语|人声|静|有人|为什么.*空/,'赏析','“不见”说眼睛没有看见，“但闻”说耳朵听见了声音。人影被山林隔住，那几句短短的人语反而让人留意到周围多么安静。',['wangchuan'],'comment']
  ]
 };
-function canon(s){return s.replace(/[\s。，“”！、：？『』《》?,.!·\u200b]/gu,'').toLowerCase()}
+function canon(s){return foldTerm(s)}
 function glossAnswer(i){
  const [s,t,n]=work().lines[i];
- return ['句意',t+' '+n,[],'notes',i,s]
+ return ['句意',t+' '+n,work().refs.slice(0,1),'notes',i,s]
 }
 function answer(q,i){
  const w=work(),k=canon(q),id=piece.id,main=w.qa;
@@ -171,6 +188,9 @@ function answer(q,i){
  if(k==='这句是什么意思'||k==='解释这一句'||k==='翻译这句')return glossAnswer(i);
  if(k==='这篇怎么赏析'||k==='这一篇写了什么')return ['赏析',w.read[1]+w.read[2],[],'comment'];
  if(k==='说说背后的故事')return ['背景与对读',w.story[1],w.refs.slice(0,3),'story'];
+ if(uncertain[id]&&/作者|署名|谁写|谁作|真伪|争议|真的是/.test(k))return ['选本署名',uncertain[id],w.refs.slice(0,2),'source'];
+ if(/原文|全文|背诵|整首/.test(k)&&!/背景|含义|意思|译|赏析|故事/.test(k))return ['原作',piece.poem.replace(/\n+/g,''),w.refs.slice(0,1),'verse'];
+ if(/戏里的|入戏|独白|台词|剧本/.test(k)&&id!=='s63')return ['文学演绎','《'+w.act[0]+'》从'+w.act[1]+'的视角想象这一刻。三幕中的独白和行动是文学创作，不能当作当事人的原话。'+w.story[1],w.refs.slice(0,2),'story'];
  const specific=customAnswers[id]?.find(([rx])=>rx.test(k));
  if(specific&&!/哪年出生|怎么死|几岁|多少岁|遗产|母亲是谁|父亲是谁/.test(k))return specific.slice(1);
  if(/写作地点|地点|哪个地方|哪里写|在哪(里|儿)|什么地方|地名|哪一年|什么时候写|哪年写|写于|创作时间|写作时间|写于何时|作于|什么时间/.test(k)){
@@ -185,6 +205,11 @@ function answer(q,i){
   term.length===1&&(k===term||k.startsWith(term+'字')||k.startsWith(term+'是什么'))||
   (k.length>=3&&[...f].some((v,y)=>y<=f.length-3&&k.includes(f.slice(y,y+3)))));
  if(lineMatch)return glossAnswer(lineMatch[0]);
+ const subject=k.replace(/请问|怎么理解|怎么讲|指的是|是什么意思|是什么|什么意思|意思|含义|为何|为什么|怎么|如何|叫做|指什么|这里的|这句话|请解释|解释一下|解释|这句|这首诗|是指|是哪|指谁|是谁|吗|呢|的|了/g,'');
+ if(subject&&subject.length<=12){
+  const needle=w.lines.findIndex(([s,t,n])=>canon(n.split('：')[0])===subject||subject.length>1&&canon(s).includes(subject));
+  if(needle>=0)return glossAnswer(needle);
+ }
  if(/创作背景|缘起|背后|典故|故事|历史背景|来历|为什么要写|写作背景/.test(k))return ['背景与对读',w.story[1]+w.story[2],w.refs.slice(0,3),'story'];
  if(/感情|情感|心情|意境|赏析|写了什么|中心思想|表达了|想表达|如何理解这(首|篇)|艺术|怎么赏/.test(k))return ['赏析',w.read[1]+w.read[2],[],'comment'];
  if(/参考|依据|出处|来源|史料|查证|证据|真的吗|原典/.test(k)){
@@ -194,7 +219,12 @@ function answer(q,i){
  }
  const prob=canon(main[0]).replace(/为什么|怎么|什么|这个|这里|他们|是不是|还是|可以|为什么会|的|谁|吗|了/g,'');
  if(k.length>=3&&[...prob].filter((v,j)=>j<prob.length-1&&k.includes(prob.slice(j,j+2))).length>=2)return ['本篇解读',main[1],w.refs.slice(0,2),'story'];
- return ['资料有限','这条问题在本篇试读资料中还找不到可靠的答案。可以点下面的原句查译注，或查看本篇所据的文本。',[],'source']
+ if(subject.length>=2&&!/多大|几岁|出生|真实|哪年|怎么死|谁写|哪里人|几个人/.test(k)){
+  const sources=[[w.story.slice(1).join(''),'掌故','story'],[w.read.slice(1).join(''),'赏析','comment'],[w.tie[3],'人物线索','people'],[author().bio,'生平','people'],[w.times[0][3],'时间与地点','map']];
+  const hit=sources.find(row=>canon(row[0]).includes(subject));
+  if(hit)return [hit[1],hit[0],hit[1]==='生平'?author().refs:w.refs.slice(0,2),hit[2]]
+ }
+ return ['资料有限','本篇资料中还找不到可靠的答案。可以点原句查译注，或查看本篇所据的文本。',[],'source']
 }
 function drawerClick(e){
  const b=e.target.closest('button');if(!b||!piece)return;
@@ -210,9 +240,7 @@ function drawerClick(e){
 }
 function askLine(){
  const w=work();if(mark>=0)return mark;
- if(!isSong())return w.spot;
- if(passage===2||passage===0&&w.spot<w.half||passage===1&&w.spot>=w.half)return w.spot;
- return passage===1?w.half:0;
+ return partAt(w.spot)?w.spot:partHead();
 }
 function askOptions(){
  const w=work(),id=piece.id,i=askLine(),stack=conversations[id]||[];
@@ -224,7 +252,7 @@ function askOptions(){
 }
 function ask(){
  const w=work(),i=askLine(),id=piece.id;
- $('#inner').innerHTML='<div class="qaMeta"><b>'+piece.author+' · '+piece.title+'</b><label><select id="askSelect" aria-label="选择要问的诗句">'+w.lines.map(([s],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+icon('down','small')+'</label><small>资料试读 · 检索本篇译注与史料，尚未接入在线 AI</small></div><div id="conversation"><div id="turns" aria-live="polite"></div><div id="examples"></div></div><form id="askBox"><input id="askText" type="text" placeholder="说说你想问的…" aria-label="关于本篇的提问" maxlength="160" autocomplete="off" required><button aria-label="发送问题" type="submit">'+icon('up')+'</button></form>';
+ $('#inner').innerHTML='<div class="qaMeta"><b>'+piece.author+' · '+piece.title+'</b><label><select id="askSelect" aria-label="选择要问的诗句">'+w.lines.map(([s],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+icon('down','small')+'</label><small>本机检索本篇译注与史料，未接入在线 AI</small></div><div id="conversation"><div id="turns" aria-live="polite"></div><div id="examples"></div></div><form id="askBox"><input id="askText" type="text" placeholder="说说你想问的…" aria-label="关于本篇的提问" maxlength="160" autocomplete="off" required><button aria-label="发送问题" type="submit">'+icon('up')+'</button></form>';
  $('#askSelect').onchange=e=>{mark=Number(e.target.value);syncHalf();if(view==='verse'){const y=$('#paper').scrollTop;renderVerse();$('#paper').scrollTop=y;bringIntoView($('#paper'),$('#verse .chosen'),true)}else if(view==='notes'){detailBody();bringIntoView($('#detail'),$('#gloss'+mark),true)}stash();route();$('#examples').innerHTML=askOptions()};
  $('#askBox').onsubmit=e=>{e.preventDefault();askTurn($('#askText').value)};
  if(!conversations[id])conversations[id]=[];

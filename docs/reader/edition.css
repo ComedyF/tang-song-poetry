@@ -1,0 +1,268 @@
+/* The scroll keeps its original six lines. Each book has a native, keyboard-accessible index. */
+.volume{position:relative;cursor:pointer;max-width:100%;min-height:2.1em}
+.volume svg{width:.82em;height:.82em;color:var(--accent)}
+.volume:focus-within{outline:1px solid var(--accent);outline-offset:.21em}
+.volume:has(:focus:not(:focus-visible)){outline:none}
+#jumpSection{font:16px/1.5 var(--serif);position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#scroll .volume h2{letter-spacing:.075em}
+#scroll.song .volume h2{font-size:1.08em}
+#scroll .entry{grid-template-columns:2.13em minmax(0,1.03fr) minmax(0,1fr) 3.44em 1.1em;column-gap:.27em}
+#scroll .entry b{text-wrap:balance;line-height:1.3;white-space:normal}
+#scroll .entry b svg{vertical-align:-.08em}
+#scroll .entry .first{display:block}
+#scroll .entry.wideTitle b{grid-column:2/4;font-size:.94em}
+#scroll .entry.wideTitle .first{display:none}
+#scroll .entry.veryLong b{font-size:.83em}
+#scroll .entry.arrived b,#scroll .entry.arrived .order{color:var(--accent)}
+#scroll .entry.arrived::before{opacity:1}
+#scroll .entry .author{letter-spacing:0}
+#scroll .entry:not(.pair) b{grid-column:2/4}
+#scroll .entry:not(.pair) .first{display:none}
+@media (min-width:901px) and (min-aspect-ratio:901/1000), (min-width:610px) and (max-aspect-ratio:9/10){
+ #scroll .entry:not(.wideTitle) b{grid-column:auto}
+ #scroll .entry:not(.wideTitle) .first{display:block}
+ #scroll .entry .first{letter-spacing:0}
+}
+@media (max-width:900px) and (min-aspect-ratio:901/1000), (max-width:609px) and (max-aspect-ratio:9/10){
+ #scroll .entry{grid-template-columns:1.94em minmax(0,1fr) 3.41em 1em;column-gap:.25em}
+ #scroll .entry:not(.pair) b{grid-column:2}
+ #scroll .entry.pair{grid-template-rows:1fr 1fr;row-gap:0}
+ #scroll .entry.pair b{grid-row:1;grid-column:2;align-self:end;font-size:.96em}
+ #scroll .entry.pair .first{grid-row:2;grid-column:2;align-self:start;font-size:.75em;line-height:1.49}
+ #scroll .entry.pair .order,#scroll .entry.pair .author,#scroll .entry.pair>svg{grid-row:1/3}
+ #scroll .entry.pair .order{grid-column:1}
+ #scroll .entry.pair .author{grid-column:3}
+ #scroll .entry.pair>svg{grid-column:4}
+ #scroll .entry.wideTitle b{line-height:1.27;font-size:.9em}
+ #scroll .entry.veryLong b{font-size:.75em;letter-spacing:0}
+ #scroll .volume{gap:.47em}
+ #scroll .volume h2{letter-spacing:.05em;font-size:1.12em}
+ #scroll.song .volume h2{font-size:1.04em;letter-spacing:0}
+ #scroll .volume strong,#scroll #closebook{letter-spacing:.055em;font-size:.87em}
+}
+@media(max-height:577px) and (min-aspect-ratio:901/1000){
+ #scroll .entry.pair{grid-template-rows:1fr;grid-template-columns:1.82em minmax(0,1.11fr) minmax(0,1.32fr) 3.36em .95em;line-height:1.2}
+ #scroll .entry.pair :is(b,.first,.order,.author),#scroll .entry.pair>svg{grid-row:auto;grid-column:auto;align-self:center}
+ #scroll .entry.pair b,#scroll .entry.pair .author{font-size:.79em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #scroll .entry.pair .first{font-size:.69em}
+ #scroll .entry.veryLong b{font-size:.74em}
+}
+@media (max-width:359px){
+ #scroll .volume{gap:.33em}
+ #scroll .volume h2,#scroll.song .volume h2{font-size:1em;letter-spacing:0}
+ #scroll #closebook,#scroll .volume strong{font-size:.81em}
+ #scroll .entry.veryLong b{font-size:.72em}
+ #scroll .entry.pair .first{line-height:1.33}
+}
+#cueFilter{display:flex;align-items:center;gap:.75em;border-bottom:1px solid #956c4761;padding:.2em .05em .22em}
+#cueFilter input{font-size:16px;width:100%;min-width:0;outline:0;border:none;line-height:2.11;background:none;appearance:none}
+#cueFilter input::placeholder{font-size:.9em;color:#78634e}
+#cueFilter:focus-within{border-color:var(--red)}
+#player #playlist{scrollbar-gutter:stable;max-height:min(48svh,436px);overscroll-behavior:contain;overflow-y:auto;position:relative}
+#playlist .cueLine{grid-template-columns:minmax(0,1fr) 1.83em}
+#playlist button[data-score]{grid-template-columns:1em 4.26em minmax(0,1fr) 2.37em;gap:.44em;min-height:3.7em;line-height:1.48;padding-block:.36em}
+#playlist button[data-score] b{letter-spacing:.02em;font-size:.94em}
+#playlist button[data-score] span{color:#5f442f;font-size:.86em;overflow-wrap:break-word}
+#playlist button[data-score] em{display:block;color:var(--fade);font-style:normal;font-size:.9em}
+#playlist button[data-score] small{white-space:nowrap;padding-right:.25em}
+#playlist button[data-scene]{padding-right:.12em}
+#playlist [data-score]:focus-visible,#playlist [data-scene]:focus-visible{outline-offset:-2px}
+#inner .pick:not(.shelfItem){grid-template-columns:minmax(0,1fr) auto 1.24em}
+#inner .pick b{white-space:normal;overflow:visible;letter-spacing:.035em;line-height:1.6}
+#inner .pick small{grid-column:1/-1;letter-spacing:.025em}
+#inner .pick.hasQuote{row-gap:.22em}
+#inner .pick.hasQuote small{opacity:1;color:#71583e}
+#inner .sourceNo{font-size:.91em;color:#6e5136;letter-spacing:.08em}
+#inner .noteAbout{padding-left:.7em;border-left:1px solid #a96131;font-size:.93em}
+#inner .edition{border-top:1px solid #a4826054;margin-top:1em;padding-top:1em}
+#inner .edition summary{cursor:pointer;color:#8b3929}
+#inner .edition p{font-size:.94em}
+#inner .qaMeta b{line-height:1.48}
+#inner .qaMeta select{min-width:0}
+#reader #return b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(20em,31vw)}
+#nameOfAct{display:flex;min-width:0;align-items:center;max-width:53vw}
+#nameOfAct span{min-width:0;overflow:hidden;display:block;white-space:nowrap;text-overflow:ellipsis}
+.actVoice{line-height:1.6}
+#actText .coda .actOrdinal{text-wrap:balance;line-height:1.48}
+@media(max-height:500px) and (min-aspect-ratio:901/1000){
+ #player #playlist{max-height:clamp(58px,100dvh - 299px,210px)}
+ #player{padding-block:.45em}
+}
+@media(max-width:379px){
+ #player{padding-inline:1.06em}
+ #playlist button[data-score]{font-size:14.5px;gap:.39em}
+}
+/* Longer titles, long-form poems and multi-stanza ci. */
+#reader[data-edition=full]{--fx:72%;--fy:50%;--phone-x:79%;--phone-y:45%}
+#reader[data-edition=full] #headline{max-width:min(47vw,100%);text-wrap:balance}
+#reader[data-edition=full] #poemtitle{text-wrap:balance;line-height:1.16;letter-spacing:.048em}
+#reader[data-edition=full][data-name=six] #poemtitle{font-size:clamp(38px,min(4.72vw,8.1svh),78px)}
+#reader[data-edition=full][data-name=medium] #poemtitle{font-size:clamp(31px,min(3.54vw,6.02svh),66px)}
+#reader[data-edition=full][data-name=long] #poemtitle{font-size:clamp(27px,min(3.1vw,5.6svh),52px);line-height:1.28}
+#reader[data-view=verse][data-edition=full] #land .veilLight{
+ --ease:74%;--deep:82%;--edge:39%;
+ background:linear-gradient(90deg,var(--glaze),var(--light) 21%,var(--glaze) 40%,color-mix(in srgb,var(--wash) 50%,transparent) 50%,transparent 67%)
+}
+#reader[data-edition=full] #paper.couplets #verse .phrase{display:block}
+#reader[data-edition=full] #paper.couplets #verse{font-size:clamp(21px,min(2.15vw,3.73svh),41px);letter-spacing:.174em}
+#reader[data-edition=full] #paper.metered #verse{font-size:clamp(17px,min(1.84vw,3.15svh),34px);letter-spacing:.11em;max-width:43vw;line-height:2.1}
+#reader[data-edition=full] #paper.metered.roomy #verse{font-size:clamp(17px,min(1.68vw,2.94svh),31px);letter-spacing:.07em;line-height:2.01}
+#reader[data-edition=full] #parts{gap:.75em}
+#reader[data-edition=full] #byline.many #parts{gap:.6em}
+#reader[data-edition=full] #byline.many #parts::before{display:none}
+#reader[data-edition=full] #byline.many{gap:1.08em}
+#reader[data-edition=full] .hanging.many{flex-wrap:wrap;row-gap:.6em}
+#reader[data-edition=full] #foreword{max-width:43vw}
+#reader[data-edition=full] #atlas .atlasTitle h2{text-wrap:balance;line-height:1.28}
+#reader[data-edition=full]:is([data-name=long],[data-name=medium]) .atlasTitle h2{font-size:clamp(23px,min(3vw,4.35svh),41px)}
+.biSeal.midSeal i{font-size:clamp(18px,min(2vw,3.5svh),34px)}
+.biSeal.smallSeal i{font-size:clamp(15px,min(1.61vw,2.72svh),31px);line-height:1.33}
+.biSeal.smallSeal{min-width:0}
+#reader[data-edition=full] .biSeal{min-height:0}
+#reader[data-edition=full] .relation span{text-wrap:balance;padding-inline:.18em}
+#reader[data-edition=full] .pathRows{gap:.5em .7em}
+#reader[data-edition=full] .pathRows button{padding-inline:.6em}
+#reader[data-edition=full] #pins .geoTag{line-height:1.58}
+#reader[data-edition=full] #atlas .whenRow button{line-height:1.42}
+#reader[data-edition=full] #under{isolation:isolate}
+#reader[data-edition=full] #verse .line>span{min-width:0}
+#reader[data-edition=full] .line .phrase{vertical-align:top;max-width:100%}
+#reader[data-edition=full] .poemmeta{flex-wrap:wrap}
+#reader[data-edition=full] #detail .prose h2{line-height:1.38;text-wrap:balance}
+#reader[data-edition=full] #detail .further button{line-height:1.55}
+#reader[data-edition=full] #detail .further button small{white-space:nowrap}
+#reader[data-edition=full] #detail .theatreLine{flex-wrap:wrap}
+@media(min-aspect-ratio:901/1000) and (max-width:1040px){
+ #reader[data-edition=full] #paper.metered #verse,#reader[data-edition=full] #paper.metered.roomy #verse{font-size:clamp(15px,1.99vw,21px);letter-spacing:.064em}
+ #reader[data-edition=full] #paper .folioBody{padding-inline-end:1.1vw}
+ #reader[data-edition=full] #byline.many{flex-wrap:wrap;gap:.1em 1em}
+}
+@media(max-height:540px) and (min-aspect-ratio:901/1000){
+ #reader[data-edition=full] #paper.metered #verse,#reader[data-edition=full] #paper.metered.roomy #verse{font-size:15px;letter-spacing:.05em;line-height:1.85}
+ #reader[data-edition=full] #paper.couplets #verse{font-size:18px;line-height:1.78}
+ #reader[data-edition=full] #poemtitle{font-size:clamp(25px,8vh,36px)!important}
+ #reader[data-edition=full] #paper #byline{gap:.28em .8em;flex-wrap:wrap}
+ #reader[data-edition=full] #parts{font-size:.88em}
+ #reader[data-edition=full] #atlas .pathRows button{font-size:12px;padding:.1em .32em;min-height:25px}
+}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-edition=full] #headline,#reader[data-edition=full] #foreword{max-width:100%}
+ #reader[data-edition=full][data-name=six] #poemtitle{font-size:clamp(30px,9.5vw,52px)}
+ #reader[data-edition=full][data-name=medium] #poemtitle{font-size:clamp(27px,7.78vw,47px);line-height:1.2}
+ #reader[data-edition=full][data-name=long] #poemtitle{font-size:clamp(24px,6.85vw,42px);line-height:1.27}
+ #reader[data-edition=full] #paper #byline.many{display:flex;align-items:baseline;flex-wrap:wrap;gap:.05em .75em}
+ #reader[data-edition=full] #byline.many #parts{gap:.65em;font-size:.91em}
+ #reader[data-edition=full] #byline.many #parts button{letter-spacing:.062em}
+ #reader[data-edition=full] #paper.long .folioBody{padding-inline:var(--margin)}
+ #reader[data-edition=full] #paper.metered #verse,#reader[data-edition=full] #paper.metered.roomy #verse{font-size:clamp(16px,min(4.72vw,2.58svh),26px);letter-spacing:.06em;max-width:100%;line-height:2.03}
+ #reader[data-edition=full] #paper.couplets #verse{font-size:clamp(20px,min(5.76vw,3.09svh),32px);letter-spacing:.19em;max-width:100%;line-height:1.88}
+ #reader[data-edition=full][data-view=verse][data-form] #land .veilLight{
+  --ease:74%;--deep:84%;mask-image:none;-webkit-mask-image:none;
+  background:linear-gradient(180deg,transparent calc(var(--cut)*.56),var(--glaze) calc(var(--cut) + .4em),var(--light) 68%,var(--glaze) 90%,color-mix(in srgb,var(--wash) 42%,transparent));
+ }
+ #reader[data-edition=full][data-view=verse][data-form] #land #sky::before{background-position:var(--phone-x) var(--phone-y)}
+ #reader[data-edition=full] .atlasTitle h2{line-height:1.35}
+ #reader[data-edition=full] .biSeal.midSeal i{font-size:clamp(16px,4.73vw,27px)}
+ #reader[data-edition=full] .biSeal.smallSeal i{font-size:clamp(13px,3.42vw,25px)}
+ #reader[data-edition=full] .pathRows button{font-size:.96em}
+ #reader[data-edition=full] .relation{width:27vw}
+ #reader[data-edition=full] .relation span{padding-inline:.28em}
+ #reader[data-edition=full] #detail .further button{flex-wrap:wrap;justify-content:flex-start;text-align:left}
+ #reader[data-edition=full] #detail .theatreLine small{margin-left:0}
+}
+@media(max-width:365px){
+ #reader[data-edition=full] .biSeal.smallSeal i{font-size:12.2px}
+ #reader[data-edition=full] #paper.metered #verse,#reader[data-edition=full] #paper.metered.roomy #verse{letter-spacing:.025em}
+ #reader[data-edition=full] #byline:not(.many){column-gap:.4em}
+ #reader[data-edition=full] #parts{gap:.61em;font-size:.9em}
+}
+
+
+/* Keep one focal scene above the type when a square painting is seen on a tall phone. */
+#reader[data-edition=full] #paper.couplets #verse wbr{display:none}
+body.onstage #reader #land{visibility:visible}
+body.onstage #reader[data-edition=full] #land .veilLight{opacity:0}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-edition=full] #land{--subject-y:var(--art-y,45%);--horizon:calc(.56 * var(--cut) - var(--subject-y) + var(--breath,0px)*.38)}
+ body:not(.onstage) #reader[data-edition=full][data-view=verse][data-form] #land #sky::before,
+ body:not(.onstage) #reader[data-edition=full][data-view=verse][data-form] #land #sky::after{
+  background-position:var(--art-x,73%) 50%;transform:translateY(var(--horizon));transform-origin:center bottom
+ }
+ body:not(.onstage) #reader[data-edition=full][data-view=verse][data-form] #land #sky::after{
+  content:"";position:absolute;inset:0;width:100%;height:100%;background-image:var(--picture);background-size:cover;
+  transform:translateY(calc(var(--horizon) - .7px)) scaleY(-1);filter:blur(2px)
+ }
+ body:not(.onstage) #reader[data-edition=full][data-view=verse][data-form] #land .veilLight{
+  --ease:74%;--deep:82%;--start:calc(var(--cut) + var(--breath,0px));
+  background:linear-gradient(180deg,transparent calc(var(--start)*.56),var(--glaze) var(--start),var(--light) 69%,var(--glaze) 90%,color-mix(in srgb,var(--wash) 48%,transparent));
+  -webkit-mask-image:linear-gradient(90deg,#000 72%,#000e 92%,#0009);mask-image:linear-gradient(90deg,#000 72%,#000e 92%,#0009)
+ }
+ body.onstage #reader[data-edition=full] #land #sky{height:56%;width:100%}
+ body.onstage #reader[data-edition=full] #land #sky::before{background-position:var(--art-x,73%) var(--art-y,45%)}
+}
+
+
+/* 月下独酌 — keep both the cup and the moon inside the same opening. */
+#reader[data-work=t1004] #land{--fy:0%}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-work=t1004]{--cut:clamp(151px,25svh,32vw + 124px)}
+ #reader[data-work=t1004] #land{--horizon:0px}
+ body:not(.onstage) #reader[data-work=t1004][data-view=verse][data-form] #land #sky::before,
+ body:not(.onstage) #reader[data-work=t1004][data-view=verse][data-form] #land #sky::after{
+  height:max(100vw,min(75%,64vw + 302px));background-position:58% top
+ }
+}
+
+@media(min-aspect-ratio:133/100) and (min-width:641px){
+ body:not(.onstage) #reader[data-work=t1004][data-view=verse] #land #sky::before{
+  inset:0 0 0 auto;width:min(90%,140svh);background-position:100% 0%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)
+ }
+ body:not(.onstage) #reader[data-work=t1004][data-view=verse] #land #sky{
+  background:var(--wash) var(--picture) left 64% / cover no-repeat
+ }
+}
+
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ body:not(.onstage) #reader[data-work=t1004][data-view=verse][data-form] #land .veilLight{
+  -webkit-mask-image:radial-gradient(ellipse 27% 19% at 85% 33%,#0003 12%,#000b 65%,#000 99%);
+  mask-image:radial-gradient(ellipse 27% 19% at 85% 33%,#0003 12%,#000b 65%,#000 99%)
+ }
+}
+
+
+#scroll #number{line-height:1.42}
+@media(max-height:480px) and (min-aspect-ratio:901/1000){
+ #reader[data-edition=full][data-form=tang] #paper.long .folioBody{display:flex}
+}
+
+
+/* Only the inner chapter is scrollable. Focusing a line must not pan the cover's bleed. */
+body[data-reading] #stage,body[data-reading] #reader{overflow:clip}
+@media(max-height:480px) and (min-aspect-ratio:901/1000){
+ #reader[data-view=verse][data-edition=full] #paper.long:not(.complete) #foreword:has(>button){
+  color:var(--piece);isolation:isolate;position:relative;justify-self:start;min-width:0;max-width:100%
+ }
+ #reader[data-view=verse][data-edition=full] #paper.long:not(.complete) #foreword:has(>button)::before{
+  content:"";position:absolute;z-index:-1;inset:-.08em 0;border-radius:1em;pointer-events:none;
+  background:color-mix(in srgb,var(--wash) 43%,transparent);filter:blur(.38em)
+ }
+}
+
+@media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
+ #reader[data-view=verse]:is([data-work=s70],[data-work=s64]) #paper.complete #foreword details{
+  color:var(--piece);position:relative;isolation:isolate
+ }
+ #reader[data-view=verse]:is([data-work=s70],[data-work=s64]) #paper.complete #foreword details::before{
+  content:"";position:absolute;inset:-.52em 0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--wash) 28%,transparent);filter:blur(.58em)
+ }
+}
+
+/* A full-length preface can run farther into the painting than a verse. */
+@media (min-width:641px) and (min-aspect-ratio:901/1000),(max-height:549px) and (min-aspect-ratio:901/1000){
+ #reader[data-edition=full][data-view=verse]:has(#paper.complete #foreword details[open]) #land .veilLight{
+  background:linear-gradient(90deg,var(--glaze),var(--light) 21%,var(--glaze) 42%,color-mix(in srgb,var(--wash) 69%,transparent) 52%,transparent 69%)
+ }
+ #reader[data-edition=full][data-view=verse] #paper.complete #foreword details{color:var(--piece)}
+}

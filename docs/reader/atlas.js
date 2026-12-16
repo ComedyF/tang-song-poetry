@@ -8,8 +8,9 @@ function edges(){
  const w=work(),p=author(),n=[w.tie];
  if(piece.id==='s63')return n.concat([['苏轼','父子','苏洵','《宋史·苏轼传》开篇记其父苏洵外出游学，程夫人在家教孩子读书。苏辙后来也在文章里追忆兄弟共读。']]);
  if(piece.id==='t21')return n.concat([['柳宗元','写下《小石潭记》','吴武陵','《小石潭记》文末列出同游者，吴武陵排在第一位。此处据游记展示朋友，诗里独钓的人没有姓名。'].map((x,i)=>i===1?'一同游览':x)]);
- if(piece.author==='孟浩然')return n.concat([['孟浩然','与诗中人','旅人和听者','《宿建德江》写停舟的旅人，《春晓》写初醒听鸟的人。两篇都出自孟浩然，叙述者的感觉可以互相对照。']]);
- if(!w.tie.slice(0,3).includes(p.tie[2])&&!w.tie.slice(0,3).includes(p.tie[0])||w.tie[0]===p.tie[0]&&w.tie[2]!==p.tie[2])n.push(p.tie);
+ if(piece.id==='t9')return n.concat([['孟浩然','与诗中人','旅人和听者','《宿建德江》写停舟的旅人，《春晓》写初醒听鸟的人。两篇都出自孟浩然，叙述者的感觉可以互相对照。']]);
+ if(w.tie[2]===p.tie[2]&&w.tie[1]!==p.tie[1]&&w.tie[3]!==p.tie[3])n.push(p.tie);
+ else if(!w.tie.slice(0,3).includes(p.tie[2])&&!w.tie.slice(0,3).includes(p.tie[0])||w.tie[0]===p.tie[0]&&w.tie[2]!==p.tie[2])n.push(p.tie);
  else if(!(w.tie[0]===p.tie[2]&&w.tie[2]===p.tie[0])&&w.tie[2]!==p.tie[2]&&w.tie[2]!==p.tie[0])n.push(p.tie);
  if(n.length===1)n.push([piece.author,'选本署名',piece.title,'本次选本将《'+shortName(piece)+'》收录在'+piece.author+'名下。'+p.bio]);
  return n
@@ -17,7 +18,7 @@ function edges(){
 function edgeGraph(){
  const ties=edges();if(!ties[tieNo])tieNo=0;
  const ev=ties[tieNo];
- const node=(s,k)=>'<button class="biSeal" data-showperson="'+k+'" aria-label="查看'+esc(s)+'的资料"><i>'+esc(s)+'</i></button>';
+ const node=(s,k)=>'<button class="biSeal'+(s.length>5?' smallSeal':s.length>3?' midSeal':'')+'" data-showperson="'+k+'" aria-label="查看'+esc(s)+'的资料"><i>'+esc(s)+'</i></button>';
  return '<div class="scrollPainting"><div class="mount"></div><div class="graphWrap"><div class="nodePair">'+node(ev[0],0)+'<button class="relation" data-showperson="2" title="关系依据"><i></i><span>'+ev[1]+'</span><i></i></button>'+node(ev[2],1)+'</div>'+
  '<div class="pathRows">'+ties.map(([left,r,right],i)=>'<button data-tie="'+i+'" aria-pressed="'+(i===tieNo)+'">'+left+'<i>─</i>'+right+'</button>').join('')+'</div></div></div>'
 }
@@ -37,7 +38,7 @@ function timeDetail(){
  return '<div class="pinsBody" aria-live="polite">'+
    '<div class="smcaps">'+(h?'关系依据':x[0]+'　／　'+x[4])+'</div>'+
    '<h3>'+(h?esc(h[0]+'与'+h[2]):x[0]==='生平线索'&&x[1]!=='?'?x[1]:esc(x[2]))+'</h3>'+
-   (h?'':p?'<div class="geoTag">'+icon('pin','small')+x[1]+'　·　'+p[2]+'</div>':'<div class="geoTag">原作未给出确切地点</div>')+
+   (h?'':p?'<div class="geoTag">'+icon('pin','small')+x[1]+'　·　'+p[2]+'</div>':'<div class="geoTag">'+(x[0]==='生平线索'?'此条未标具体地点':'原作未给出确切地点')+'</div>')+
    '<p>'+(h?h[3]:x[3])+'</p>'+
    (!h&&x[0]==='生平线索'&&x[4]===x[2]?'<small>这是作者或传本的背景，作品作年另计。</small>':'')+
    '<div class="inlineRefs">'+refs(k.slice(0,2))+'</div>'+
@@ -46,14 +47,15 @@ function timeDetail(){
 function timeBar(){
  const times=timeline();
  const long=times.length>4;
- return '<div class="whenRow'+(long?' wide':'')+'">'+times.map((e,i)=>'<button data-place="'+i+'" aria-pressed="'+(i===eventNo)+'" aria-label="'+e[4]+(e[1]==='?'?'':'，'+e[1])+'"><i></i><span>'+e[4]+'</span></button>').join('')+'</div>'
+ const space=t=>[...t].reduce((sum,x)=>sum+(/[0-9 ]/.test(x)?.72:1.09),1.05).toFixed(2);
+ return '<div class="whenRow'+(long?' wide':'')+'">'+times.map((e,i)=>'<button style="flex-basis:'+space(e[4])+'em;flex-shrink:0" data-place="'+i+'" aria-pressed="'+(i===eventNo)+'" aria-label="'+e[4]+(e[1]==='?'?'':'，'+e[1])+'"><i></i><span>'+e[4]+'</span></button>').join('')+'</div>'
 }
 function renderAtlas(){
  const w=work(),a=piece,t=timeline();
  if(!t[eventNo])eventNo=0;
  const special=a.id==='s63';
  let h=special?'两次中秋':a.id==='s71'?'十年生死':a.title;
- let sub=special?'苏轼　·　水调歌头':a.author+'　·　'+(isSong()?a.first:'五言绝句');
+ let sub=special?'苏轼　·　水调歌头':a.author+'　·　'+(isSong()?a.first:chapterName(a)+' · '+a.form);
  const g=$('#atlas');g.dataset.show=mode;
  g.innerHTML='<div class="atlasFrame"><div class="atlasTitle"><div><div>'+sub+'</div><h2>'+h+'<i class="stamp">时空</i></h2></div>'+
  '<div class="explorers">'+Object.entries(labels).map(([id,n])=>'<button aria-pressed="'+(mode===id)+'" data-atlas="'+id+'">'+icon(id==='people'?'nodes':id==='map'?'pin':'sunDial','small')+n+'</button>').join('')+'</div></div>'+
@@ -102,7 +104,7 @@ function aboutPerson(name=piece.author){
  drawerFocus=document.activeElement;$('#drawer').hidden=false;$('#top').inert=true;$('#stage').inert=true;
  $('#drawer').dataset.kind='bio';$('#sheetTitle').textContent=name+' · 生平';
  const a=persons[name],works=all.filter(w=>w.author===name);
- $('#inner').innerHTML='<p>'+a.bio+'</p><h3>生平线索</h3>'+a.times.map(([k,l,h,s,t])=>'<p><b>'+t+(l==='?'?'':' · '+l)+'</b><br>'+s+'</p>').join('')+refs(a.refs)+'<h3>选读 · '+works.length+' 篇</h3>'+works.map(linkTo).join('');
+ $('#inner').innerHTML=(piece&&piece.author===name?editionNotice(piece):'')+'<p>'+a.bio+'</p><h3>生平线索</h3>'+a.times.map(([k,l,h,s,t])=>'<p><b>'+t+(l==='?'?'':' · '+l)+'</b><br>'+s+'</p>').join('')+refs(a.refs)+'<h3>本书收录 · '+works.length+' 篇</h3>'+works.map(linkTo).join('');
  $('#sheet').scrollTop=0;$('#dismiss').focus({preventScroll:true})
 }
 
@@ -146,27 +148,44 @@ function plotMap(){
   ctx.beginPath();marked.forEach(({x,y},i)=>{if(i===0)ctx.moveTo(x,y);else ctx.quadraticCurveTo((marked[i-1].x+x)/2,(marked[i-1].y+y)/2-10,x,y)});ctx.stroke();ctx.setLineDash([]);
   $('#keyMap').innerHTML='今地示意　·　虚线表示事件关联　<a target="_blank" href="https://www.naturalearthdata.com/" rel="noopener noreferrer">底图</a>'
  }
- const labels=[];
- for(const p of [...marked].sort((a,b)=>Number(b.id===eventNo)-Number(a.id===eventNo))){
+ const labels=[],target=$('#targets');
+ // Size the names in their actual font. Adjacent historic names can even share a coordinate.
+ target.innerHTML=marked.map(p=>'<button class="marker" aria-pressed="'+(p.id===eventNo)+'" data-place="'+p.id+'" style="left:'+p.x+'px;top:'+p.y+'px;--dx:0px;--dy:0px"><i></i><span>'+p.n+'</span></button>').join('');
+ const key=$('#keyMap'),bottom=H-(key.offsetHeight+parseFloat(getComputedStyle(key).bottom)+5);
+ for(const [i,p] of marked.entries()){
+  const el=target.children[i],b=el.lastElementChild.getBoundingClientRect();
+  p.w=Math.ceil(b.width)+1;p.h=Math.ceil(b.height)+1;p.el=el;
+ }
+ for(const p of [...marked].sort((a,b)=>Number(b.id===eventNo)-Number(a.id===eventNo)||b.w-a.w)){
   if(p.area){
    ctx.beginPath();ctx.ellipse(p.x,p.y,p.n==='南国'?45:31,18,p.n==='汉江'?.5:-.2,0,Math.PI*2);
    ctx.fillStyle='#b7693c1a';ctx.fill();ctx.strokeStyle='#99543088';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([])
   }
-  const w=p.n.length*(W<490?14:16)+18,h=W<490?27:31;
-  let dx=0,dy=0;
-  const candidates=[[0,26],[0,-25],[w/2+12,-4],[-w/2-12,-4],[w/2+20,-31],[-w/2-17,-26],[w/2+20,31],[-w/2-15,32],[w/2+5,58],[-w/2-5,-54]];
-  let best=Infinity;
-  candidates.forEach(([sx,sy],i)=>{
-   let x=p.x+sx,y=p.y+sy,penalty=i;
-   if(x-w/2<6||x+w/2>W-5||y-h/2<3||y+h/2>H-28)penalty+=200;
-   for(const b of labels){if(Math.abs(b.x-x)<(b.w+w)/2+3&&Math.abs(b.y-y)<h+3)penalty+=300}
-   for(const m of marked)if(Math.abs(m.x-x)<w/2+8&&Math.abs(m.y-y)<h/2+7)penalty+=90;
-   if(penalty<best){best=penalty;dx=sx;dy=sy}
-  });
-  labels.push({x:p.x+dx,y:p.y+dy,w});p.dx=dx;p.dy=dy;
+  const {w,h}=p,left=w/2+6,right=W-w/2-6,top=h/2+5,low=bottom-h/2;
+  let dx=0,dy=0,best=Infinity;
+  const gapX=w/2+13,gapY=Math.max(26,h/2+11);
+  function consider(x,y,rank){
+   x=Math.min(right,Math.max(left,x));y=Math.min(low,Math.max(top,y));
+   let fee=rank+Math.hypot(x-p.x,y-p.y)*.12;
+   if(fee>best)return;
+   if(x-w/2<36&&y-h/2<65)fee+=66;
+   for(const b of labels){
+    const wx=(b.w+w)/2+4-Math.abs(b.x-x),hy=(b.h+h)/2+3-Math.abs(b.y-y);
+    if(wx>0&&hy>0)fee+=1000+wx*hy;
+   }
+   for(const m of marked)if(Math.abs(m.x-x)<w/2+9&&Math.abs(m.y-y)<h/2+9)fee+=95;
+   if(fee<best){best=fee;dx=x-p.x;dy=y-p.y}
+  }
+  [[0,gapY],[0,-gapY],[gapX,-3],[-gapX,-3],[gapX,-gapY],[-gapX,-gapY],[gapX,gapY],[-gapX,gapY]].forEach(([sx,sy],i)=>consider(p.x+sx,p.y+sy,i));
+  if(best>22){
+   for(let y=top;y<low+9;y+=8)for(let x=left;x<right+9;x+=8)consider(x,y,9)
+  }
+  labels.push({x:p.x+dx,y:p.y+dy,w,h});p.dx=dx;p.dy=dy;
   if(Math.hypot(dx,dy)>29){
    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+dx,p.y+dy);ctx.strokeStyle='#9c4f2ea1';ctx.lineWidth=.85;ctx.stroke()
   }
  }
- $('#targets').innerHTML=marked.map(p=>'<button class="marker" aria-pressed="'+(p.id===eventNo)+'" data-place="'+p.id+'" style="left:'+p.x+'px;top:'+p.y+'px;--dx:'+p.dx+'px;--dy:'+p.dy+'px"><i></i><span>'+p.n+'</span></button>').join('')
+ for(const p of marked){
+  p.el.style.setProperty('--dx',p.dx+'px');p.el.style.setProperty('--dy',p.dy+'px')
+ }
 }

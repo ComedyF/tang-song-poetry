@@ -1,0 +1,7 @@
+__pycache__/
+check/*
+!check/artdata.json
+text/edited.json
+text/lore.json
+scores/masters/
+scores/mixes/

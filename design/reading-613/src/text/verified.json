@@ -1,0 +1,510 @@
+{
+ "wangchuan": [
+  "王维《辋川集》",
+  "https://zh.wikisource.org/wiki/輞川集_(王維)"
+ ],
+ "pei": [
+  "裴迪《辋川集》",
+  "https://zh.wikisource.org/wiki/輞川集_(裴迪)"
+ ],
+ "zhaoyin": [
+  "《楚辞·招隐士》",
+  "https://zh.wikisource.org/wiki/招隱士"
+ ],
+ "taoyuan": [
+  "陶渊明《桃花源记》",
+  "https://zh.wikisource.org/wiki/桃花源記"
+ ],
+ "jiande": [
+  "孟浩然《宿建德江》",
+  "https://zh.wikisource.org/wiki/宿建德江"
+ ],
+ "ru": [
+  "李清照《如梦令》",
+  "https://zh.wikisource.org/wiki/如夢令_(李清照)/如夢令_(昨夜雨疏風驟)"
+ ],
+ "jingye": [
+  "李白《静夜思》异文",
+  "https://zh.wikisource.org/wiki/靜夜思"
+ ],
+ "neize": [
+  "《礼记·内则》",
+  "https://zh.wikisource.org/wiki/禮記/內則"
+ ],
+ "jiaozhong": [
+  "《孔雀东南飞》",
+  "https://zh.wikisource.org/wiki/古詩為焦仲卿妻作"
+ ],
+ "tan": [
+  "柳宗元《小石潭记》",
+  "https://zh.wikisource.org/wiki/至小丘西小石潭記"
+ ],
+ "hen": [
+  "白居易《长恨歌》",
+  "https://zh.wikisource.org/wiki/長恨歌"
+ ],
+ "letter": [
+  "白居易《与元九书》",
+  "https://zh.wikisource.org/wiki/與元九書"
+ ],
+ "heman": [
+  "白居易《何满子》",
+  "https://zh.wikisource.org/wiki/何滿子_(白居易)"
+ ],
+ "yeyu": [
+  "李商隐《夜雨寄北》",
+  "https://zh.wikisource.org/wiki/夜雨寄北"
+ ],
+ "z1": [
+  "苏辙《逍遥堂会宿二首》并引",
+  "https://zh.wikisource.org/wiki/逍遙堂會宿二首"
+ ],
+ "z2": [
+  "苏辙《水调歌头·徐州中秋作》",
+  "https://zh.wikisource.org/wiki/水調歌頭（子由徐州中秋作）"
+ ],
+ "zhong": [
+  "苏轼《水调歌头》与小序",
+  "https://zh.wikisource.org/wiki/水調歌頭_(明月幾時有)"
+ ],
+ "dongpo": [
+  "苏轼《东坡乐府》",
+  "https://zh.wikisource.org/wiki/東坡樂府"
+ ],
+ "yanlou": [
+  "白居易《燕子楼三首》",
+  "https://zh.wikisource.org/wiki/燕子樓三首"
+ ],
+ "dongxian": [
+  "苏轼《洞仙歌》另本小序",
+  "https://zh.wikisource.org/wiki/洞仙歌_(蘇軾)"
+ ],
+ "cheng": [
+  "苏轼《记承天寺夜游》",
+  "https://zh.wikisource.org/wiki/記承天寺夜遊"
+ ],
+ "ding": [
+  "苏轼《定风波》与小序",
+  "https://zh.wikisource.org/wiki/定風波_(莫聽穿林打葉聲)"
+ ],
+ "wangfu": [
+  "苏轼《亡妻王氏墓志铭》",
+  "https://zh.wikisource.org/wiki/亡妻王氏墓誌銘"
+ ],
+ "zhuang": [
+  "《庄子·庚桑楚》",
+  "https://zh.wikisource.org/wiki/莊子/庚桑楚"
+ ],
+ "yueyang": [
+  "范仲淹《岳阳楼记》",
+  "https://zh.wikisource.org/wiki/岳陽樓記"
+ ],
+ "houshan": [
+  "陈师道《后山诗话》",
+  "https://zh.wikisource.org/wiki/後山詩話"
+ ],
+ "bird": [
+  "康奈尔大学鸟类学实验室 · 家燕（英文）",
+  "https://www.allaboutbirds.org/guide/Barn_Swallow/lifehistory"
+ ],
+ "nasa": [
+  "NASA · 月相变化（英文）",
+  "https://science.nasa.gov/moon/moon-phases/"
+ ],
+ "tc6": [
+  "《唐才子传》卷6",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷6"
+ ],
+ "ss338": [
+  "《宋史》卷338",
+  "https://zh.wikisource.org/wiki/宋史/卷338"
+ ],
+ "san54": [
+  "《三国志》卷54",
+  "https://zh.wikisource.org/wiki/三國志/卷54"
+ ],
+ "all511": [
+  "《全唐诗》卷511",
+  "https://zh.wikisource.org/wiki/全唐詩/卷511"
+ ],
+ "tc2": [
+  "《唐才子传》卷2",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷2"
+ ],
+ "jt104": [
+  "《旧唐书》卷104",
+  "https://zh.wikisource.org/wiki/舊唐書/卷104"
+ ],
+ "ss314": [
+  "《宋史》卷314",
+  "https://zh.wikisource.org/wiki/宋史/卷314"
+ ],
+ "all284": [
+  "《全唐诗》卷284",
+  "https://zh.wikisource.org/wiki/全唐詩/卷284"
+ ],
+ "jt160": [
+  "《旧唐书》卷160",
+  "https://zh.wikisource.org/wiki/舊唐書/卷160"
+ ],
+ "jt190": [
+  "《旧唐书》卷190下",
+  "https://zh.wikisource.org/wiki/舊唐書/卷190下"
+ ],
+ "san35": [
+  "《三国志》卷35",
+  "https://zh.wikisource.org/wiki/三國志/卷35"
+ ],
+ "all147": [
+  "《全唐诗》卷147",
+  "https://zh.wikisource.org/wiki/全唐詩/卷147"
+ ],
+ "tc4": [
+  "《唐才子传》卷4",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷4"
+ ],
+ "tc7": [
+  "《唐才子传》卷7",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷7"
+ ],
+ "tc3": [
+  "《唐才子传》卷3",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷3"
+ ],
+ "ss23": [
+  "《宋史》卷23",
+  "https://zh.wikisource.org/wiki/宋史/卷023"
+ ],
+ "tc1": [
+  "《唐才子传》卷1",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷1"
+ ],
+ "jt148": [
+  "《旧唐书》卷148",
+  "https://zh.wikisource.org/wiki/舊唐書/卷148"
+ ],
+ "jt166": [
+  "《旧唐书》卷166",
+  "https://zh.wikisource.org/wiki/舊唐書/卷166"
+ ],
+ "all768": [
+  "《全唐诗》卷768",
+  "https://zh.wikisource.org/wiki/全唐詩/卷768"
+ ],
+ "all473": [
+  "《全唐诗》卷473",
+  "https://zh.wikisource.org/wiki/全唐詩/卷473"
+ ],
+ "all784": [
+  "《全唐诗》卷784",
+  "https://zh.wikisource.org/wiki/全唐詩/卷784"
+ ],
+ "all53": [
+  "《全唐诗》卷53",
+  "https://zh.wikisource.org/wiki/全唐詩/卷053"
+ ],
+ "all410": [
+  "《全唐诗》卷410",
+  "https://zh.wikisource.org/wiki/全唐詩/卷410"
+ ],
+ "all129": [
+  "《全唐诗》卷129",
+  "https://zh.wikisource.org/wiki/全唐詩/卷129"
+ ],
+ "all589": [
+  "《全唐诗》卷589",
+  "https://zh.wikisource.org/wiki/全唐詩/卷589"
+ ],
+ "all460": [
+  "《全唐诗》卷460",
+  "https://zh.wikisource.org/wiki/全唐詩/卷460"
+ ],
+ "tc5": [
+  "《唐才子传》卷5",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷5"
+ ],
+ "ss311": [
+  "《宋史》卷311",
+  "https://zh.wikisource.org/wiki/宋史/卷311"
+ ],
+ "san32": [
+  "《三国志》卷32",
+  "https://zh.wikisource.org/wiki/三國志/卷32"
+ ],
+ "all253": [
+  "《全唐诗》卷253",
+  "https://zh.wikisource.org/wiki/全唐詩/卷253"
+ ],
+ "xt202": [
+  "《新唐书》卷202",
+  "https://zh.wikisource.org/wiki/新唐書/卷202"
+ ],
+ "jin54": [
+  "《晋书》卷54",
+  "https://zh.wikisource.org/wiki/晉書/卷054"
+ ],
+ "ss317": [
+  "《宋史》卷317",
+  "https://zh.wikisource.org/wiki/宋史/卷317"
+ ],
+ "ss22": [
+  "《宋史》卷22",
+  "https://zh.wikisource.org/wiki/宋史/卷022"
+ ],
+ "all128": [
+  "《全唐诗》卷128",
+  "https://zh.wikisource.org/wiki/全唐詩/卷128"
+ ],
+ "ss339": [
+  "《宋史》卷339",
+  "https://zh.wikisource.org/wiki/宋史/卷339"
+ ],
+ "all245": [
+  "《全唐诗》卷245",
+  "https://zh.wikisource.org/wiki/全唐詩/卷245"
+ ],
+ "duqiu": [
+  "杜牧《杜秋娘诗》并序",
+  "https://zh.wikisource.org/wiki/杜秋娘詩"
+ ],
+ "yfzm": [
+  "沈义父《乐府指迷》",
+  "https://zh.wikisource.org/wiki/樂府指迷"
+ ],
+ "wl2": [
+  "周密《武林旧事》卷二",
+  "https://zh.wikisource.org/wiki/武林舊事/卷二"
+ ],
+ "jt99": [
+  "《旧唐书》卷99",
+  "https://zh.wikisource.org/wiki/舊唐書/卷99"
+ ],
+ "xt203": [
+  "《新唐书》卷203",
+  "https://zh.wikisource.org/wiki/新唐書/卷203"
+ ],
+ "xt143": [
+  "《新唐书》卷143",
+  "https://zh.wikisource.org/wiki/新唐書/卷143"
+ ],
+ "jt190中": [
+  "《旧唐书》卷190中",
+  "https://zh.wikisource.org/wiki/舊唐書/卷190中"
+ ],
+ "all132": [
+  "《全唐诗》卷132",
+  "https://zh.wikisource.org/wiki/全唐詩/卷132"
+ ],
+ "jt8": [
+  "《旧唐书》卷8",
+  "https://zh.wikisource.org/wiki/舊唐書/卷8"
+ ],
+ "all3": [
+  "《全唐诗》卷3",
+  "https://zh.wikisource.org/wiki/全唐詩/卷003"
+ ],
+ "xt201": [
+  "《新唐书》卷201",
+  "https://zh.wikisource.org/wiki/新唐書/卷201"
+ ],
+ "jt190上": [
+  "《旧唐书》卷190上",
+  "https://zh.wikisource.org/wiki/舊唐書/卷190上"
+ ],
+ "all115": [
+  "《全唐诗》卷115",
+  "https://zh.wikisource.org/wiki/全唐詩/卷115"
+ ],
+ "all276": [
+  "《全唐诗》卷276",
+  "https://zh.wikisource.org/wiki/全唐詩/卷276"
+ ],
+ "xt168": [
+  "《新唐书》卷168",
+  "https://zh.wikisource.org/wiki/新唐書/卷168"
+ ],
+ "all522": [
+  "《全唐诗》卷522",
+  "https://zh.wikisource.org/wiki/全唐詩/卷522"
+ ],
+ "all528": [
+  "《全唐诗》卷528",
+  "https://zh.wikisource.org/wiki/全唐詩/卷528"
+ ],
+ "tc8": [
+  "《唐才子传》卷8",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷8"
+ ],
+ "all555": [
+  "《全唐诗》卷555",
+  "https://zh.wikisource.org/wiki/全唐詩/卷555"
+ ],
+ "tc10": [
+  "《唐才子传》卷10",
+  "https://zh.wikisource.org/wiki/唐才子傳/卷10"
+ ],
+ "all639": [
+  "《全唐诗》卷639",
+  "https://zh.wikisource.org/wiki/全唐詩/卷639"
+ ],
+ "all679": [
+  "《全唐诗》卷679",
+  "https://zh.wikisource.org/wiki/全唐詩/卷679"
+ ],
+ "all691": [
+  "《全唐诗》卷691",
+  "https://zh.wikisource.org/wiki/全唐詩/卷691"
+ ],
+ "all695": [
+  "《全唐诗》卷695",
+  "https://zh.wikisource.org/wiki/全唐詩/卷695"
+ ],
+ "all815": [
+  "《全唐诗》卷815",
+  "https://zh.wikisource.org/wiki/全唐詩/卷815"
+ ],
+ "all130": [
+  "《全唐诗》卷130",
+  "https://zh.wikisource.org/wiki/全唐詩/卷130"
+ ],
+ "all155": [
+  "《全唐诗》卷155",
+  "https://zh.wikisource.org/wiki/全唐詩/卷155"
+ ],
+ "all670": [
+  "《全唐诗》卷670",
+  "https://zh.wikisource.org/wiki/全唐詩/卷670"
+ ],
+ "all117": [
+  "《全唐诗》卷117",
+  "https://zh.wikisource.org/wiki/全唐詩/卷117"
+ ],
+ "all257": [
+  "《全唐诗》卷257",
+  "https://zh.wikisource.org/wiki/全唐詩/卷257"
+ ],
+ "all514": [
+  "《全唐诗》卷514",
+  "https://zh.wikisource.org/wiki/全唐詩/卷514"
+ ],
+ "all386": [
+  "《全唐诗》卷386",
+  "https://zh.wikisource.org/wiki/全唐詩/卷386"
+ ],
+ "all515": [
+  "《全唐诗》卷515",
+  "https://zh.wikisource.org/wiki/全唐詩/卷515"
+ ],
+ "xt185": [
+  "《新唐书》卷185",
+  "https://zh.wikisource.org/wiki/新唐書/卷185"
+ ],
+ "all557": [
+  "《全唐诗》卷557",
+  "https://zh.wikisource.org/wiki/全唐詩/卷557"
+ ],
+ "all680": [
+  "《全唐诗》卷680",
+  "https://zh.wikisource.org/wiki/全唐詩/卷680"
+ ],
+ "all745": [
+  "《全唐诗》卷745",
+  "https://zh.wikisource.org/wiki/全唐詩/卷745"
+ ],
+ "all742": [
+  "《全唐诗》卷742",
+  "https://zh.wikisource.org/wiki/全唐詩/卷742"
+ ],
+ "all898": [
+  "《全唐诗》卷898",
+  "https://zh.wikisource.org/wiki/全唐詩/卷898"
+ ],
+ "all785": [
+  "《全唐诗》卷785",
+  "https://zh.wikisource.org/wiki/全唐詩/卷785"
+ ],
+ "ss315": [
+  "《宋史》卷315",
+  "https://zh.wikisource.org/wiki/宋史/卷315"
+ ],
+ "ss284": [
+  "《宋史》卷284",
+  "https://zh.wikisource.org/wiki/宋史/卷284"
+ ],
+ "ss319": [
+  "《宋史》卷319",
+  "https://zh.wikisource.org/wiki/宋史/卷319"
+ ],
+ "ss294": [
+  "《宋史》卷294",
+  "https://zh.wikisource.org/wiki/宋史/卷294"
+ ],
+ "ss327": [
+  "《宋史》卷327",
+  "https://zh.wikisource.org/wiki/宋史/卷327"
+ ],
+ "ss444": [
+  "《宋史》卷444",
+  "https://zh.wikisource.org/wiki/宋史/卷444"
+ ],
+ "ss329": [
+  "《宋史》卷329",
+  "https://zh.wikisource.org/wiki/宋史/卷329"
+ ],
+ "ss347": [
+  "《宋史》卷347",
+  "https://zh.wikisource.org/wiki/宋史/卷347"
+ ],
+ "ss354": [
+  "《宋史》卷354",
+  "https://zh.wikisource.org/wiki/宋史/卷354"
+ ],
+ "ss443": [
+  "《宋史》卷443",
+  "https://zh.wikisource.org/wiki/宋史/卷443"
+ ],
+ "ss445": [
+  "《宋史》卷445",
+  "https://zh.wikisource.org/wiki/宋史/卷445"
+ ],
+ "ss378": [
+  "《宋史》卷378",
+  "https://zh.wikisource.org/wiki/宋史/卷378"
+ ],
+ "ss375": [
+  "《宋史》卷375",
+  "https://zh.wikisource.org/wiki/宋史/卷375"
+ ],
+ "ss365": [
+  "《宋史》卷365",
+  "https://zh.wikisource.org/wiki/宋史/卷365"
+ ],
+ "ss389": [
+  "《宋史》卷389",
+  "https://zh.wikisource.org/wiki/宋史/卷389"
+ ],
+ "ss395": [
+  "《宋史》卷395",
+  "https://zh.wikisource.org/wiki/宋史/卷395"
+ ],
+ "ss436": [
+  "《宋史》卷436",
+  "https://zh.wikisource.org/wiki/宋史/卷436"
+ ],
+ "ss386": [
+  "《宋史》卷386",
+  "https://zh.wikisource.org/wiki/宋史/卷386"
+ ],
+ "ss434": [
+  "《宋史》卷434",
+  "https://zh.wikisource.org/wiki/宋史/卷434"
+ ],
+ "ss401": [
+  "《宋史》卷401",
+  "https://zh.wikisource.org/wiki/宋史/卷401"
+ ],
+ "ss425": [
+  "《宋史》卷425",
+  "https://zh.wikisource.org/wiki/宋史/卷425"
+ ]
+}

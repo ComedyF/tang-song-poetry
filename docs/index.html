@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#f7efe1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>诗境 · 唐诗三百首与宋词三百首</title>
-<meta name="description" content="读唐诗二十九首、宋词二十二阕。点开画卷，随一段琴音读原作、赏析、故事和三幕独白。">
+<meta name="description" content="读唐诗 313 首、宋词 300 阕。点开画卷，随一段琴音读原作、赏析、故事和三幕独白。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="诗境">
-<meta property="og:title" content="诗境 · 唐诗宋词五十一篇">
+<meta property="og:title" content="诗境 · 唐诗三百首与宋词三百首">
 <meta property="og:description" content="山中有日，水上有月。展开唐诗与宋词的两页书，听一阕新曲，走进诗中人的故事。">
 <meta property="og:image" content="https://shijing-tangsong.netlify.app/art/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,19 +19,21 @@
 <meta property="og:image:alt" content="翻开的书页里，白昼的山河与月下的江南在书脊相遇">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="seal.svg" type="image/svg+xml">
-<link rel="preload" href="type/headings.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="type/reading.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="type/ink613.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="type/reader613.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="reader/base.css">
 <link rel="stylesheet" href="reader/leaf.css">
 <link rel="stylesheet" href="reader/atlas.css">
 <link rel="stylesheet" href="reader/aside.css">
 <link rel="stylesheet" href="reader/painting.css">
+<link rel="stylesheet" href="reader/edition.css">
 <script defer src="reader/lore.js"></script>
 <script defer src="beats.js"></script>
 <script defer src="scroll.js"></script>
 <script defer src="reader/land.js"></script>
 <script defer src="reader/suite.js"></script>
 <script defer src="reader/shell.js"></script>
+<script defer src="reader/library.js"></script>
 <script defer src="reader/atlas.js"></script>
 <script defer src="reader/aside.js"></script>
 <script defer src="reader/app.js"></script>
@@ -95,10 +97,10 @@
    <div class="frame" aria-hidden="true"></div>
    <div class="inscription">
     <h1 id="which"></h1>
-    <div class="compiler"><span></span><i class="stamp">选读</i></div>
+    <div class="compiler"><span></span><i class="stamp">正编</i></div>
    </div>
    <div class="contents">
-    <div class="sectionhead"><div class="volume"><strong id="chapter"></strong><i></i><h2 id="genre"></h2></div>
+    <div class="sectionhead"><div class="volume"><strong id="chapter"></strong><i></i><h2 id="genre"></h2><svg class="small"><use href="#down"/></svg><select id="jumpSection" aria-label="跳至卷次或词人"></select></div>
      <button id="closebook" aria-label="收卷，返回双书首页"><svg><use href="#fold"/></svg>收卷</button>
     </div>
     <div class="fillet"></div>
@@ -155,6 +157,7 @@
 </main>
 <aside id="player" aria-label="配乐与画面" hidden>
  <div class="panelTitle"><strong>随卷听曲</strong><span><svg class="small"><use href="#loop"/></svg>单曲循环</span><button aria-label="关闭曲目" id="hideCue"><svg><use href="#x"/></svg></button></div>
+ <label id="cueFilter"><svg class="small"><use href="#magnify"/></svg><input type="search" autocomplete="off" id="scoreQuery" placeholder="曲名、篇名、作者或诗句" aria-label="查找配乐"></label>
  <div id="playlist"></div>
  <div class="level"><label for="gain">音量</label><input type="range" min="0" max="100" value="72" id="gain"><output id="levelValue">72%</output></div>
  <label class="less"><input id="still" type="checkbox">减少画面动效</label>

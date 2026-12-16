@@ -1,10 +1,12 @@
 # 诗境 · 唐诗三百首与宋词三百首
 
-[**打开诗境**](https://shijing-tangsong.netlify.app/)　·　[按篇试听和查分谱](./design/reading-51/README.md)　·　[网站源文件](./docs)
+[**打开诗境**](https://shijing-tangsong.netlify.app/)　·　[唐诗 313 首](design/reading-613/tang.md)　·　[宋词 300 阕](design/reading-613/song.md)　·　[版本、配乐与编辑说明](design/reading-613/README.md)　·　[网站源文件](docs)
 
-本次收录唐诗 29 首、宋词 22 阕。每篇各有一幅铺满阅读区的背景和一首循环配乐。可从 [《竹里馆》](https://shijing-tangsong.netlify.app/?poem=t2)、[《问刘十九》](https://shijing-tangsong.netlify.app/?poem=t23) 或 [《定风波》](https://shijing-tangsong.netlify.app/?poem=s70) 读起。点原文可查译注，点「入戏」进入三幕独白。直接打开单篇时，点顶部声音图标即可听曲。
+蘅塘退士《唐诗三百首》与朱祖谋《宋词三百首》两部正编共 613 篇。点日景或月景展开目录，按原书顺序读，也可以按篇名、作者和诗句搜索。从 [李白《月下独酌》](https://shijing-tangsong.netlify.app/?poem=t1004)、[苏轼《念奴娇》](https://shijing-tangsong.netlify.app/?poem=s1074) 或 [吴文英《莺啼序》](https://shijing-tangsong.netlify.app/?poem=s1253) 试读。点诗句查译注，点「入戏」读三幕独白，点顶部声音图标听该篇的循环配乐。
 
-本页下方保存早期设计记录，当前配乐、画面和收录范围见上方链接。
+「问诗」使用本篇资料在浏览器中查找回答。收藏和阅读进度存在当前设备。两书的影印页、异文与计数见各篇的「选本与出处」。想参与校订，可从[编辑指南](design/reading-613/src/README.md)找到对应稿件。
+
+[早期 51 篇的画与乐](design/reading-51/README.md)和下方设计记录保留当时的范围。
 
 ## 先前的设计稿
 
