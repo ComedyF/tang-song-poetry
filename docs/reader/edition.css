@@ -257,8 +257,9 @@ body[data-reading] #stage,body[data-reading] #reader{overflow:clip}
 @media(max-width:690px) and (max-height:480px) and (min-aspect-ratio:901/1000){
  #reader[data-view=verse][data-work=s11] #parts{position:relative;isolation:isolate}
  #reader[data-view=verse][data-work=s11] #parts::after{
-  content:"";position:absolute;inset:-.23em -.5em;pointer-events:none;z-index:-1;
-  background:color-mix(in srgb,var(--wash) 74%,transparent);border-radius:1em;filter:blur(.36em)
+  content:"";position:absolute;inset:.27em 0;pointer-events:none;z-index:-1;
+  --tab-wash:color-mix(in srgb,var(--wash) 74%,transparent);
+  background:var(--tab-wash);box-shadow:0 0 0 .5em var(--tab-wash);border-radius:1em;filter:blur(.36em)
  }
 }
 
@@ -290,8 +291,9 @@ body[data-reading] #stage,body[data-reading] #reader{overflow:clip}
 /* 竖屏读长词，翻到篇末时，分片选项会移到画面深浅交界处。 */
 @media(max-aspect-ratio:9/10),(max-width:640px) and (min-height:550px){
  #reader[data-view=verse][data-form=song][data-edition=original] #paper.complete #parts::after{
-  inset:-.22em -.57em;border-radius:1em;
-  background:color-mix(in srgb,var(--wash) 67%,transparent);filter:blur(.45em)
+  inset:.35em 0;border-radius:1em;
+  --tab-wash:color-mix(in srgb,var(--wash) 67%,transparent);
+  background:var(--tab-wash);box-shadow:0 0 0 .57em var(--tab-wash),0 0 0 1.02em color-mix(in srgb,var(--wash) 24%,transparent);filter:blur(.45em)
  }
  #reader[data-view=verse][data-edition=original] #paper.complete #parts [aria-pressed=true]{color:color-mix(in srgb,var(--rust) 27%,var(--piece))}
  #reader[data-view=verse][data-work=s8] #leafActions .perform{color:color-mix(in srgb,var(--rust) 31%,var(--piece))}
