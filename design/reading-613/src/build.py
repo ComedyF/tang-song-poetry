@@ -28,8 +28,10 @@ def create():
   for i,xy in enumerate(vals,int(key[1:])):
    if xy=='-':continue
    key2=key[0]+str(i)
-   assert key2 not in focuses and re.fullmatch(r'\d{4}',xy),key2
-   focuses[key2]=[int(xy[:2]),int(xy[2:])]
+   assert key2 not in focuses and re.fullmatch(r'\d{4}(?:/\d{2})?',xy),key2
+   point,_,wide=xy.partition('/')
+   focuses[key2]=[int(point[:2]),int(point[2:])]
+   if wide:focuses[key2].append(int(wide))
  assert focuses.keys()==music.keys(),focuses.keys()^music.keys()
  assert set(aliases)<=authors.keys()
  assert list(b)==['T'+str(i+1)for i in range(313)]+['S'+str(i+1)for i in range(300)]

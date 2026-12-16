@@ -39,8 +39,10 @@
 | 新增作者、字和号、地点 | [作者](text/authors.txt) · [别名](text/names.txt) · [地名](text/locations.txt) |
 | 原有作者与地点 | [作者](old/persons.json) · [地名](old/places.json) |
 | 选本与延伸阅读 | [底本影印](text/books.json) · [典籍](text/verified.json) · [逐篇延伸阅读](text/works.json) · [对读与互引](text/see.txt) |
-| 构图 | [竖屏取景](art/focus.txt) · [画面色值](check/artdata.json) · [已发布插图](../../../docs/paint) |
+| 构图 | [横竖屏取景](art/focus.txt) · [画面色值](check/artdata.json) · [已发布插图](../../../docs/paint) |
 | 配乐 | [旋律](scores/patterns.json) · [完整分谱](scores/suite.txt) · [演奏记录](scores/analysis) · [采样出处](scores/samples/README.md) |
+
+取景表每行从所标篇号起顺序排列。前四位分成两组，每组两位，记录竖屏画面重心的横纵百分比。斜线后的两位可选，用于宽屏画面的纵向对齐。例如 `8538/30` 的竖屏重心为横向 85%、纵向 38%，宽屏背景纵向对齐为 30%。原 51 篇沿用单独构图，取景表略去它们的编号。
 
 ## 生成与核对
 

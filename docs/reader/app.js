@@ -31,7 +31,8 @@ function capture(){
  tracker=setTimeout(()=>{stash();route()},230)
 }
 function colorStage(){
- const v=work().theme,stage=$('#reader'),[x,y]=work().framing||[];
+ const v=work().theme,stage=$('#reader'),[x,y,wide]=work().framing||[];
+ stage.style.setProperty('--wide-y',wide==null?'':wide+'%');
  if(x){
   stage.style.setProperty('--art-x',x+'%');
   stage.style.setProperty('--art-y',y+'%');
