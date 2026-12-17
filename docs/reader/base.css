@@ -35,7 +35,7 @@ nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:clamp(
 nav::before{display:none}
 nav button{position:relative;height:100%;letter-spacing:.16em;padding-left:.16em;font-size:1.03em;font-weight:600}
 nav [aria-current]::after{content:"";position:absolute;bottom:10%;width:.36em;height:.36em;background:#ac221a;border-radius:100%;left:calc(50% - .18em)}
-.tools,.eq,.invitation,.pages,.pager,.volume,.level,.panelTitle,.poemmeta,.leafTools>div,#featured,.panelTitle>span{display:flex;align-items:center}
+.tools,.eq,.invitation,.pages,.pager,.volume,.level,.panelTitle,.poemmeta,.leafTools>div,.panelTitle>span{display:flex;align-items:center}
 .tools{gap:clamp(14px,1.58vw,31px)}
 .tools button{height:44px;white-space:nowrap;min-width:26px;letter-spacing:.05em}
 .tools svg:not(.small){width:1.33em;height:1.33em}
@@ -49,7 +49,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:10%;width:.36em;he
 #listen[aria-pressed=true] svg{display:none}
 #stage{position:absolute;top:var(--bar);bottom:var(--nav);left:0;right:0;overflow:hidden;isolation:isolate;background-color:#eddec8}
 .backdrop{position:absolute;inset:-8%;background:center/100% 100% url(../art/book.webp);filter:blur(44px) saturate(.58);opacity:.65}
-#diptych{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100%,calc((100dvh - var(--bar))*2.03));height:min(100%,66vw);isolation:isolate}
+#diptych{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:min(106%,max(100%,49.25vw),66vw);isolation:isolate}
 #diptych picture,#book,#aura,#diptych button,#veil,#scroll,#rollers,#folio,.landscape,.frame,#silk,#scenery,#sky{position:absolute;inset:0;width:100%;height:100%}
 #book,#aura{user-select:none;pointer-events:none}
 #diptych button{inset:5.2% 50% 13% 0;width:50%;height:auto;outline:none}
@@ -77,14 +77,14 @@ body[data-open=song] #veil{background:linear-gradient(145deg,#14191697,#0a121ec4
 .compiler span{writing-mode:vertical-rl;letter-spacing:.18em}
 .compiler i{font-size:.82em}
 .contents{position:absolute;inset:8.8% 7.2% 10.4% 47.5%;display:grid;grid-template-rows:15% 1px 1fr 13%;font-size:clamp(15px,min(1.46vw,2.72vh),25px)}
-.sectionhead,.sectionhead button,#featured button,.leafTools,#under{white-space:nowrap}
+.sectionhead,.sectionhead button,.leafTools,#under{white-space:nowrap}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:1.55%}
 .volume{gap:.84em;white-space:nowrap}
 .volume strong{font-size:.86em;color:var(--accent);letter-spacing:.13em;font-weight:600}
 .volume i{width:1px;height:.91em;background:var(--edge);opacity:.65;transform:rotate(18deg)}
 .volume h2{font-size:1.32em;font-weight:600;letter-spacing:.12em}
 #closebook{color:var(--accent);letter-spacing:.1em;font-size:.84em;min-height:40px;gap:.5em}
-#closebook:hover,#featured button:hover{text-decoration:underline;text-underline-offset:5px}
+#closebook:hover{text-decoration:underline;text-underline-offset:5px}
 .fillet{height:1px;position:relative;background:var(--edge);opacity:.72}
 .fillet::after{position:absolute;right:0;content:"";inset:0 0 auto auto;transform:rotate(45deg) translateY(-50%);transform-origin:top;width:5px;height:5px;background:var(--edge)}
 #entries{min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr))}
@@ -97,17 +97,13 @@ body[data-open=song] #veil{background:linear-gradient(145deg,#14191697,#0a121ec4
 .entry svg{width:.94em;height:.94em;justify-self:end;stroke-width:1.5;transition:transform .25s;opacity:.9}
 .entry b svg{margin-left:5px;color:var(--accent);width:.86em;height:.86em}
 @media(hover:hover){.entry:hover::before{opacity:1}.entry:hover>svg{transform:translate(2px,-2px)}.entry:hover .first{color:var(--sub)}}
-.pager{justify-content:space-between;color:var(--sub);font-size:.86em;margin-top:1.36%;align-self:stretch}
+.pager{justify-content:flex-end;color:var(--sub);font-size:.86em;margin-top:1.36%;align-self:stretch}
 .pages{gap:.45em;white-space:nowrap}
 .pages button{width:2em;min-height:36px}
 .pages button:last-child{justify-content:flex-end;width:1.5em}
 .pages svg{width:1.05em}
 #number{font:1em/1 Georgia,serif;letter-spacing:.08em}
 #number i{padding:0 .58em;font-size:.83em;opacity:.64}
-#featured{gap:.82em;white-space:nowrap}
-#featured>svg{width:1.1em;stroke:var(--accent)}
-#featured button{min-height:36px;letter-spacing:.07em}
-#featured i{width:3px;height:3px;background:var(--edge);transform:rotate(45deg);opacity:.7}
 #silk{mix-blend-mode:multiply}
 
 /* Pulldown for the score */
@@ -165,9 +161,6 @@ input{accent-color:#a43222}
 body.still *{animation:none!important;transition:none!important}
 
 /* Narrow screens and phones */
-@media(min-aspect-ratio:204/100){
- #diptych{mask-image:linear-gradient(to right,transparent,#000 2% 98%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 2% 98%,transparent)}
-}
 @media(max-aspect-ratio:141/100) and (min-aspect-ratio:901/1000){
  #diptych{mask-image:linear-gradient(to bottom,transparent,#000 4% 96%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 4% 96%,transparent)}
  .backdrop{background-size:100% 86%;background-repeat:no-repeat;opacity:.34}
@@ -208,7 +201,6 @@ body.still *{animation:none!important;transition:none!important}
  .volume{gap:.34em}
  .volume h2{font-size:1.15em}
  .pager{font-size:12px}
- #featured{gap:.61em}
  .pages{gap:0}
  .sectionhead button{font-size:.9em}
 }
@@ -219,7 +211,7 @@ body.still *{animation:none!important;transition:none!important}
  .contents{top:6%;bottom:6%;font-size:clamp(12.5px,3.3vh,16px);grid-template-rows:14% 1px 1fr 15%}
  .inscription h1{font-size:clamp(25px,7.6vh,36px)}
  .pager{margin:0;font-size:12px}
- .pages button,#featured button,#closebook,.leafTools button,#under button,.tools button{min-height:28px;height:100%}
+ .pages button,#closebook,.leafTools button,#under button,.tools button{min-height:28px;height:100%}
  #sheet{max-height:92dvh}
 }
 @media(max-aspect-ratio:9/10){
@@ -236,7 +228,7 @@ body.still *{animation:none!important;transition:none!important}
  nav button{width:24%;font-size:1.03em}
  nav [aria-current]::after{bottom:9%;width:.3em;height:.3em}
  #stage{background:#f8eada}
- #diptych{height:min(100%,200vw);width:min(100%,calc((100dvh - var(--bar) - var(--nav)) * .74))}
+ #diptych{height:min(100%,200vw)}
  .backdrop{background-image:url(../art/portrait.webp);opacity:.5}
  #diptych button{inset:5% 50% 12.5% 0}
  .invitation{top:19%;left:25%;flex-direction:column;justify-content:center;font-size:clamp(13px,3.64vw,21px);writing-mode:vertical-rl}
@@ -264,17 +256,14 @@ body.still *{animation:none!important;transition:none!important}
  .entry .order{font-size:.8em}
  .entry .author{font-size:.88em}
  .pager{font-size:.84em;margin:0}
- #featured{gap:.68em}
  .pages{gap:0}
  .pages button{width:2.1em;min-height:36px}
  #number i{padding:0 .46em}
- #featured button{min-height:34px}
  #player{right:16px}
  #sheet{padding:1em 1.24em 1.45em}
  #note{width:max-content;font-size:14px}
 }
 @media(max-aspect-ratio:9/10) and (min-aspect-ratio:65/100){
- #diptych{mask-image:linear-gradient(90deg,transparent,black 3% 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 3% 97%,transparent)}
  .backdrop{opacity:.3}
  .entry{grid-template-columns:1.82em minmax(0,1fr) minmax(0,1.11fr) 3.3em 1.2em;gap:.3em}
  .entry .first{display:block}
@@ -292,7 +281,6 @@ body.still *{animation:none!important;transition:none!important}
  .tools{gap:9px}
  .tools .sep{display:none}
  .pages{font-size:.92em}
- #featured{gap:.45em}
  .inscription h1{font-size:24px}
  .entry{gap:.19em}
  .pager{font-size:13px}
@@ -313,7 +301,7 @@ body.still *{animation:none!important;transition:none!important}
  #rivulet{display:none}
 }
 @media(min-aspect-ratio:626/1000) and (max-aspect-ratio:11/9){
- #diptych{width:min(100%,calc((100dvh - var(--bar) - var(--nav)) * 1.13));height:min(100%,110vw);mask-image:linear-gradient(to right,transparent,black 2% 98%,transparent),linear-gradient(to bottom,transparent,black 3% 97%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,black 2% 98%,transparent),linear-gradient(to bottom,transparent,black 3% 97%,transparent);-webkit-mask-composite:source-in}
+ #diptych{height:min(100%,110vw);mask-image:linear-gradient(to bottom,transparent,black 3% 97%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,black 3% 97%,transparent)}
  .backdrop{background:url(../art/square.webp) center/100% 100%;opacity:.37}
  #diptych .invitation{writing-mode:horizontal-tb;flex-direction:row;top:28.8%;left:57.6%;font-size:clamp(12px,1.8vw,19px)}
  #diptych [data-book=song] .invitation{left:40.9%}

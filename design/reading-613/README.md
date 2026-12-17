@@ -10,6 +10,14 @@
 
 从首页选日景或月景，画卷展开后可按卷次、体裁或作者跳转。若从朋友的链接进入，点顶栏声音图标开始听曲。收藏、最近读过的篇目、阅读位置与声音偏好保存在这台设备的当前浏览器里。清除网站数据会一并清除这些记录。
 
+## 从人物、地图和年表开始
+
+- [唐宋人物](https://shijing-tangsong.netlify.app/?explore=people)按两部选本列出作者。搜「东坡」进入[苏轼](https://shijing-tangsong.netlify.app/?explore=people&author=苏轼)，可以选读入选词作，或查看生平与人物关系。
+- [诗词地图](https://shijing-tangsong.netlify.app/?explore=map)可查古今地名。搜「西安」找到[长安](https://shijing-tangsong.netlify.app/?explore=map&place=长安)，再看相关诗篇和人物经历。图上以今地作参照，虚圈表示大致范围。
+- [唐宋年表](https://shijing-tangsong.netlify.app/?explore=year)按年代排列。查[1076 年](https://shijing-tangsong.netlify.app/?explore=year&q=1076)可读密州中秋的《水调歌头》。有些日期指生平或篇中史事。未列公元年份的材料归到「其他线索」。
+
+主导航的三个入口都从全书范围开始。读到某一篇，点下方的「时空」，可单看这一篇的人物、地图和年表。通过名录、地图或年表打开作品时，左上角可返回此前浏览的位置。
+
 ## 两本书怎样数
 
 | 选本 | 收录 | 从哪里核对 |

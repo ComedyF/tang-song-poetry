@@ -249,13 +249,25 @@ class PageArt {
   if(this.which<0)return;
   this.time=performance.now();this.before=this.progress;this.speed=-1;this.dirty=true;
  }
+ // History can restore a finished scroll without replaying the opening animation.
+ place(side){
+  this.hover(-1);this.current=[0,0];this.nudge=null;
+  this.progress=side<0?0:1;
+  if(side>=0)this.show(side);
+  this.which=side;this.speed=0;
+  this.roll.hidden=this.veil.hidden=side<0;
+  this.book.style.filter=this.book.style.opacity='';
+  this.roll.style.pointerEvents='';
+  if(side>=0)this.scroll(1,0);
+  this.repaint()
+ }
  repaint(){this.dirty=true;this.painted=-1;this.lastBook=-1}
  draw(stamp){
   requestAnimationFrame(x=>this.draw(x));
   const dt=Math.min(.085,Math.max(0,(stamp-this.a)*.001));this.a=stamp;
   const quiet=this.reduced(),t=quiet?0:(stamp-this.start)*.001;
   this.beat(stamp);
-  if(!$('#reader').hidden)return;
+  if(!$('#reader').hidden||document.body.dataset.browse&&!this.speed)return;
   let changed=false;
   for(let n=0;n<2;n++){
    const v=this.current[n],target=(this.wanted===n?1:0),next=quiet?target:mix(v,target,1-Math.exp(-(target?8.1:6.6)*dt));

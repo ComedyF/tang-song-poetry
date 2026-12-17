@@ -130,7 +130,6 @@ function panel(name){
  if(art?.speed)return;
  if(name==='play'){beginPlay();return}
  if(name==='bio'){aboutPerson();return}
- if(['person','map','year'].includes(name)){hidePlayer();hideDrawer(false);atlasTab(name==='person'?'people':name);return}
  if(!piece&&!['search','study'].includes(name))return;
  hidePlayer();if($('#drawer').hidden)drawerFocus=document.activeElement;
  $('#drawer').hidden=false;$('#top').inert=true;$('#stage').inert=true;art.hover(-1);

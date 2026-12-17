@@ -132,8 +132,9 @@ def create():
  js('text/lore.json',lore)
  js('scores/patterns.json',music,True)
  repertoire.build()
- import catalogue
+ import catalogue, explore
  catalogue.write()
+ explore.make_index(root,leaves,lore)
  print('compiled',len(lore),'articles,',len(people),'authors,',len(places),'places,',len(calls),'extra citations,',len(packs),'sets,',sum(len(w['lines'])for w in lore.values()),'units')
  print('palettes',collections.Counter(w['theme']for w in lore.values()))
 if __name__=='__main__':create()

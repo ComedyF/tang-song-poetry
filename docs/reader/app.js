@@ -4,7 +4,7 @@ const labels={people:'人物',map:'地图',year:'年表'};
 const work=()=>lore[piece.id],author=()=>persons[piece.author],period=()=>piece.book==='tang'?'唐':'宋',isSong=()=>piece.book==='song';
 const db=readPref('bookmarks',{}),stateFor=id=>db[id]??{};
 const shortName=pageName;
-let view='verse',mark=-1,scrolls={},mode='people',eventNo=0,tieNo=0,tabBefore='verse',resumeL=null,tracker=null,frame=0,sourcePlace='',inVisit=false;
+let view='verse',mark=-1,scrolls={},mode='people',eventNo=0,tieNo=0,tabBefore='verse',resumeL=null,tracker=null,frame=0,inVisit=false;
 function localView(){return $('#'+({verse:'paper',atlas:'atlas'}[view]||'detail'))}
 function stash(refresh=true){
  if(!piece||inVisit||darkening())return;
@@ -13,7 +13,8 @@ function stash(refresh=true){
  writePref('bookmarks',db)
 }
 function route(push=false){
- const u=new URL(location.href);
+ if(tour.active)return;
+ const u=tour.cleanURL();
  for(let key of ['poem','view','line','at','act','ask','part'])u.searchParams.delete(key);
  if(piece){
   u.searchParams.set('poem',piece.id);
@@ -22,7 +23,7 @@ function route(push=false){
   if(view==='atlas')u.searchParams.set('at',mode);
   if(isSong())u.searchParams.set('part',passage);
  }
- const state={sj:1,id:piece?.id||'',view,mark,passage,mode,eventNo,tieNo,tabBefore,scrolls,cat:current};
+ const state={sj:1,id:piece?.id||'',view,mark,passage,mode,eventNo,tieNo,tabBefore,scrolls,cat:current,folio:page[current],originIndex:tour.parent};
  try{history[push?'pushState':'replaceState'](state,'',u)}catch{}
 }
 function capture(){
@@ -49,15 +50,14 @@ function colorStage(){
 }
 function updateTrail(){
  const prior=resumeL&&find(resumeL);
- const label=view==='atlas'?(sourcePlace==='shelf'?(current?'回到目录':'回到书架'):'回到'+views[tabBefore]):prior?'返回对读':bookTitle(piece.book);
+ const label=view==='atlas'?'回到'+views[tabBefore]:prior?'返回对读':tour.parent?'返回'+labels[tour.parent.tab]:bookTitle(piece.book);
  $('#return span').textContent=label;
- $('#return b').textContent=view==='atlas'?piece.title:prior?prior.title:isSong()?(piece.id==='s63'?'中秋':piece.author+'词'):piece.form;
- $('#return').setAttribute('aria-label',view==='atlas'?label:prior?'返回对读《'+prior.title+'》':'返回'+label+'目录');
+ $('#return b').textContent=view==='atlas'?piece.title:prior?prior.title:tour.parent?(tour.parent.pick||piece.author):isSong()?(piece.id==='s63'?'中秋':piece.author+'词'):piece.form;
+ $('#return').setAttribute('aria-label',view==='atlas'?label:prior?'返回对读《'+prior.title+'》':tour.parent?label:'返回'+label+'目录');
  $('#stage').setAttribute('aria-label',piece.author+'《'+piece.title+'》');
  $('#paper').setAttribute('aria-label',piece.title+'原文');
  $('#moving').hidden=view!=='verse';
- const active=view==='atlas'?({people:'person',map:'map',year:'year'}[mode]):'shelf';
- $$('#top nav button').forEach(b=>{if(b.id===active||b.dataset.panel===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ tour.highlight('shelf');
 }
 function partList(){
  return phraseList(piece).map((s,i)=>'<button aria-pressed="'+(i===passage)+'" data-passage="'+i+'">'+s+'</button>').join('')
@@ -189,7 +189,7 @@ function navigate(tab,opt={}){
  hidePlayer();clearTimeout(tracker);
  if(!opt.load){scrolls[view]=localView().scrollTop;stash(false)}
  if(view==='atlas'&&tab!=='atlas'&&!opt.load)tabBefore='verse';
- if(tab==='atlas'&&view!=='atlas'&&!opt.load){tabBefore=view;sourcePlace=''}
+ if(tab==='atlas'&&view!=='atlas'&&!opt.load)tabBefore=view;
  const old=view;view=tab;
  if(opt.mode)mode=opt.mode;
  if(!labels[mode])mode='people';
@@ -229,10 +229,9 @@ function navigate(tab,opt={}){
  }
 }
 function atlasTab(which){
- if(!piece){
-  let q=(recent||[]).map(find).find(Boolean)||find('s63');
-  goPiece(q.id,{view:'atlas',mode:which,fromHome:true});
- }else{scrolls.atlas=0;navigate('atlas',{mode:which,reset:true})}
+ // Only links within the reading page can change the current work's 时空 view.
+ if(!piece||!Object.hasOwn(labels,which))return;
+ scrolls.atlas=0;navigate('atlas',{mode:which,reset:true})
 }
 
 function startPlate(){
@@ -261,7 +260,7 @@ function goPiece(id,opt={}){
  hidePlayer();hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
  if(!opt.across)resumeL=null;
  if(opt.across&&prev)resumeL=prev.id;
- sourcePlace=opt.fromHome?'shelf':'';
+ tour.onRead(a,opt,prev);
  piece=a;const T=a.book==='tang',w=work();
  const back=opt.resume?stateFor(id):opt;
  view=Object.hasOwn(views,back.view)?back.view:'verse';
@@ -287,10 +286,10 @@ function goPiece(id,opt={}){
  if(opt.act)beginPlay(opt.act-1);else if(opt.ask)panel('ask')
 }
 function nextJumpBack(){
- if(view==='atlas'&&sourcePlace==='shelf'){hidePiece(true);return}
  if(view==='atlas'){navigate(tabBefore);return}
  if(view!=='verse'){navigate('verse',{jump:mark>=0});return}
  if(resumeL){let id=resumeL;resumeL=null;goPiece(id,{resume:true});return}
+ if(tour.parent)return tour.backFromReading();
  hidePiece(true,true)
 }
 function hidePiece(focus=true,forceBook=false,pop=false){
@@ -305,7 +304,7 @@ function hidePiece(focus=true,forceBook=false,pop=false){
  document.title='诗境 · 唐诗三百首与宋词三百首';
  $('meta[name=theme-color]').content='#f7efe1';
  $('#stage').setAttribute('aria-label','诗境书架');
- $$('#top nav button').forEach(b=>b.id==='shelf'?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ tour.highlight('shelf');tour.forget();
  if(!pop)route();
  if(current){renderList();art.parts=[$('.inscription'),$('.sectionhead'),$('.fillet'),...$$('.entry'),$('.pager')]}
  if(!current&&forceBook){showBook(a.book);return}
@@ -329,11 +328,12 @@ function getDeep(){
  const id=q.get('poem');if(!find(id))return;
  let view=q.get('view')||'verse',mode=q.get('at')||'people';
  if(labels[view]){mode=view;view='atlas'}
- return goPiece(id,{view,mode,mark:Number(q.get('line'))-1,passage:q.has('part')?Number(q.get('part')):null,direct:true,silent:true,act:Math.min(3,Math.max(0,Math.trunc(Number(q.get('act')))||0)),ask:q.has('ask')})
+ return goPiece(id,{view,mode,originIndex:history.state?.id===id?history.state.originIndex:null,mark:Number(q.get('line'))-1,passage:q.has('part')?Number(q.get('part')):null,direct:true,silent:true,act:Math.min(3,Math.max(0,Math.trunc(Number(q.get('act')))||0)),ask:q.has('ask')})
 }
 function eventClick(e){
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.browse)return tour.open(d.browse);
  if(d.poem)return goPiece(d.poem,{resume:d.resume!==undefined});
  if(d.panel)return panel(d.panel);
  if(!piece)return;
@@ -354,10 +354,12 @@ function escKey(){
  cancelOpening();
  if(!$('#drawer').hidden)hideDrawer();else if(!$('#theatre').hidden)endPlay();
  else if(!$('#player').hidden){hidePlayer();$('#cue').focus({preventScroll:true})}
+ else if(tour.active)tour.escape();
  else if(piece)nextJumpBack();
  else if(current)foldBook()
 }
 function keys(e){
+ if(tour.active&&e.isComposing)return;
  if(e.target.id==='jumpSection'&&e.key!=='Escape')return;
  if(e.key==='Escape'){e.preventDefault();escKey();return}
  const modal=!$('#drawer').hidden?$('#sheet'):!$('#theatre').hidden?$('#theatre'):!$('#player').hidden?$('#player'):null;
@@ -374,6 +376,7 @@ function keys(e){
   return
  }
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.repeat||art.speed||e.target.matches('textarea,input,select'))return;
+ if(tour.active){if(e.key==='/'){e.preventDefault();tour.focusSearch()}return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   const d=e.key==='ArrowLeft'?-1:1;e.preventDefault();
   if(piece&&view==='atlas'){if(mode==='people')chooseTie(Math.max(0,Math.min(edges().length-1,tieNo+d)));else chooseTime(Math.max(0,Math.min(timeline().length-1,eventNo+d)))}
@@ -400,7 +403,7 @@ function wire(){
  $('#moving').onclick=()=>updateMotion(!motion);
  $('#previousPoem').onclick=()=>nextLeaf(-1);$('#nextPoem').onclick=()=>nextLeaf(1);
  $('#film').onerror=()=>{if(!piece?.score)return;$('#film').hidden=true;$('#sky').hidden=false;$('#moving').hidden=true};
- $('#return').onclick=()=>{if(view==='atlas')nextJumpBack();else if(resumeL){const id=resumeL;resumeL=null;goPiece(id,{resume:true})}else hidePiece(true,true)};
+ $('#return').onclick=()=>{if(view==='atlas')nextJumpBack();else if(resumeL){const id=resumeL;resumeL=null;goPiece(id,{resume:true})}else if(tour.parent)tour.backFromReading();else hidePiece(true,true)};
  $('#leafSource').onclick=()=>panel('source');$('#keep').onclick=toggleKeep;
  $('#outside').onclick=$('#dismiss').onclick=()=>hideDrawer();
  $('#nextBeat').onclick=nextBeat;$('#backBeat').onclick=prevBeat;$('#exitAct').onclick=()=>endPlay();
@@ -411,6 +414,7 @@ function wire(){
  window.addEventListener('pagehide',()=>stash());
  window.addEventListener('popstate',e=>{
   cancelOpening();const r=e.state;hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
+  if(tour.pop(r))return;
   if(r?.sj&&r.id){goPiece(r.id,{...r,pop:true});return}
   if(piece)hidePiece(true,false,true);else getDeep()
  });
@@ -424,7 +428,12 @@ function wire(){
  Promise.all([...ready,document.fonts.ready,direct]).then(()=>{document.body.classList.add('ready');art.resize();if(!music.hardOff&&!piece&&!navigator.connection?.saveData)music.load('home').catch(()=>{})});
  poemLights()
 }
-function routeInit(){if(new URL(location.href).searchParams.has('poem'))return getDeep();else route()}
+function routeInit(){
+ const params=new URL(location.href).searchParams;
+ if(find(params.get('poem')))return getDeep();
+ if(Object.hasOwn(labels,params.get('explore')))return tour.load(params);
+ route()
+}
 
 // Very slow washes behind the moving foreground. Seed and breathing pace follow the current piece.
 function paintAtmosphere(ctx,scene,t,seed,w,h,portrait){

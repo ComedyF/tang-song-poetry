@@ -57,6 +57,16 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 生成命令会检查篇序、分句与译注数、对读、出处、编曲和地名，再更新 `docs/reader` 下的目录、分册及曲目，另更新此处的两份 Markdown 目录。分册以每 12 篇为一组，早期内容留在索引中。若设置环境变量 `SHIJING_SITE` 为一份完整 `docs` 副本的绝对路径，可在副本内试编。请避免直接改写生成的 `lore.js`、`suite.js` 和 `reader/pages`。
 
+### 人物、地名和年表
+
+生成命令会用各篇的时空资料生成 [跨书索引](../../../docs/reader/explore.json)。人物按选本的署名归集，名录摘句优先取 [选句表](text/portraits.txt)，其余从首篇取句。程序逐条检查选句能在本篇原文中找到。年表只把时间栏明列公元年份的记录排入纪年，保留「约」「前后」等字样。地点未详的条目仍可在年表或单篇里读到。
+
+修改选句所用的篇目、配画或作者顺序后，运行 `python3 -B design/reading-613/src/explore.py --thumbnails` 更新人物缩略图，需要 ImageMagick 7。圆图是作品配画的局部。人物页和年表的横幅保存在 `docs/art/scrolls.webp`。
+
+[全图导出程序](cartography.py)只在更换底图时使用。底图来自 Natural Earth 1∶5000 万的陆地、河湖中心线和地形晕渲，裁切范围是东经 54° 至 158°、南纬 6° 至北纬 72°。成品文件已随站保存，浏览时无需调用地图服务。
+
+校改后可从双书页分别点「人物」「地图」「年表」，检查首次进入时没有打开诗词或记入最近阅读。再从其中一处打开作品，检查篇内「时空」只显示相关材料，返回后原筛选与浏览位置仍在。
+
 ### 音乐与字形
 
 只需调整文字时无需重做音乐。若要改动新曲，先编辑逐篇稿第一行并执行 `build.py`。在有 FFmpeg 及 [Python 音频依赖](scores/requirements.txt) 的环境中，可用以下命令重新编排，再单独试听其中一曲。
@@ -69,5 +79,7 @@ python3 design/reading-613/src/scores/render.py t1004
 分谱中 `q z x d` 分别表示琴、筝、箫、笛，`p h` 为按音、泛音，`b k u w` 为钟、木拍、鼓和滴水。旋律以五个音级为一组，用点号分句。程序按动机、乐器、意象和时长安排入拍、气口、音色及余响。渲染会更新 `scores/analysis`，母带保存在 `scores/masters`，供网页使用的 FLAC 和 MP3 在 `scores/mixes`。试听循环衔接后再将对应的两份文件复制到 `docs/sound`。早期曲目见[原分谱与手记](../../reading-51/README.md)。
 
 新增罕用字时可更新字形子集。安装 FontTools 与 Brotli，设置 `MA_SHAN_ZHENG_TTF` 和 `NOTO_SERIF_CJK_TTC` 为马善政楷书及 Noto Serif CJK Regular 字体文件的绝对路径。在 `build.py` 之后运行 `python3 design/reading-613/src/fonts.py`。脚本使用 Noto 集合中序号 2 的简体字形。
+
+如需补制人物及地点的毛笔字形，在更新常规字形后运行 `python3 -B design/reading-613/src/explore.py --names-font "$MA_SHAN_ZHENG_TTF"`。对于字体未收的字，核对 `docs/reader/explore.js` 的 `calligraphy` 字表，确保整个名字用宋体显示。
 
 文字录入、简繁检索、插图、地图、乐器采样和许可说明见[资料来源](../../../docs/credits/sources.txt)。

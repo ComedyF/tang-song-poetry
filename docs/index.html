@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="reader/aside.css">
 <link rel="stylesheet" href="reader/painting.css">
 <link rel="stylesheet" href="reader/edition.css">
+<link rel="stylesheet" href="reader/explore.css">
 <script defer src="reader/lore.js"></script>
 <script defer src="beats.js"></script>
 <script defer src="scroll.js"></script>
@@ -36,6 +37,8 @@
 <script defer src="reader/library.js"></script>
 <script defer src="reader/atlas.js"></script>
 <script defer src="reader/aside.js"></script>
+<script defer src="reader/geography.js"></script>
+<script defer src="reader/explore.js"></script>
 <script defer src="reader/app.js"></script>
 </head>
 <body>
@@ -70,9 +73,9 @@
  <button class="brand" data-home aria-label="诗境，返回双书首页"><span>诗境</span><i class="stamp">唐宋</i></button>
  <nav aria-label="主导航">
   <button data-home aria-current="page" id="shelf">书目</button>
-  <button data-panel="person">人物</button>
-  <button data-panel="map">地图</button>
-  <button data-panel="year">年表</button>
+  <button data-browse="people" aria-controls="explore">人物</button>
+  <button data-browse="map" aria-controls="explore">地图</button>
+  <button data-browse="year" aria-controls="explore">年表</button>
  </nav>
  <div class="tools">
   <button id="listen" aria-label="开启配乐" aria-pressed="false" title="开启配乐"><svg><use href="#silence"/></svg><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></button>
@@ -106,7 +109,6 @@
     <div class="fillet"></div>
     <div id="entries" aria-live="polite"></div>
     <div class="pager">
-     <div id="featured"></div>
      <div class="pages"><button id="earlier" aria-label="上一页"><svg><use href="#prev"/></svg></button><span id="number"></span><button id="later" aria-label="下一页"><svg><use href="#next"/></svg></button></div>
     </div>
    </div>
@@ -114,6 +116,7 @@
   </div>
   <canvas id="rollers" aria-hidden="true"></canvas>
  </section>
+ <section id="explore" aria-label="两书总览" tabindex="-1" hidden></section>
  <article id="reader" hidden aria-label="诗词阅读">
   <div id="land" aria-hidden="true"><div id="sky"></div><video id="film" muted playsinline loop preload="metadata"></video><div class="veilLight"></div><canvas id="dust"></canvas><div class="fiber"></div></div>
   <div class="traverse">

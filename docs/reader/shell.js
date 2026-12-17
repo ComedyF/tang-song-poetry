@@ -191,8 +191,10 @@ function foldBook(){
  if(piece){hidePiece(false);if(!current)return}
  $('#scroll').inert=true;art.hide();
 }
-function goHome(){
+function goHome(e){
  cancelOpening();
+ if(tour.active)return tour.toShelf(e?.currentTarget?.id==='shelf');
+ tour.forget();
  hidePlayer();hideDrawer(false);
  if(piece)hidePiece(false);
  if(current)foldBook();else if(music.playing)music.play('home');

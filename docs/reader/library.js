@@ -68,7 +68,7 @@ function warmSection(rows){
  clearTimeout(prefetchTimer);
  if(navigator.connection?.saveData)return;
  prefetchTimer=setTimeout(()=>{
-  if(piece||!current)return;
+  if(piece||!current||tour.active)return;
   for(const a of rows)if(!lore[a.id]&&!waiting.has(a.pack))loadReading(a).catch(()=>{})
  },160)
 }
@@ -134,7 +134,6 @@ function renderList(flip=false,arrived=''){
   return '<button class="entry'+detail+'" aria-label="'+esc(a.title+'，'+a.author+'，'+a.first+'，有配乐')+'" data-poem="'+a.id+'" title="'+esc(a.title+' · '+a.first+'　'+a.author)+'"><span class="order">'+String(a.n).padStart(3,'0')+'</span><b>'+esc(a.title)+(a.score?icon('music'):'')+'</b><span class="first">'+esc(a.first)+'</span><span class="author">'+a.author+'</span>'+icon('arrow')+'</button>'
  }).join('');
  if(flip&&!reduced){void list.offsetWidth;list.classList.add('paging')}
- $('#featured').innerHTML=icon('music')+(T?'<button data-poem="t9">春晓</button><i></i><button data-poem="t21">江雪</button>':'<button data-poem="s63">水调歌头</button>');
  $('#earlier').disabled=p===0;$('#later').disabled=p===folios.length-1;
  $('#number').innerHTML=n2(p+1)+'<i>/</i>'+n2(folios.length);
  $('#number').setAttribute('aria-label','目录第 '+(p+1)+' 页，共 '+folios.length+' 页');

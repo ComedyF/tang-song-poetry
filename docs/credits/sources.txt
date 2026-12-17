@@ -28,8 +28,9 @@ https://github.com/BYVoid/OpenCC
 插图、地图与文字
 
 配画为生成式插画，服饰、建筑、月相等细节仅供想象。
-地图采用 Natural Earth 的现代自然地理数据，点位表示对读线索，不代表古代疆界。
+地图采用 Natural Earth 的陆地、水系和地形晕渲图（1∶5000 万）。点位按现代地理位置示意，虚圈表示大致范围。图中未绘古代疆界。
 https://www.naturalearthdata.com/
+https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/
 
 使用马善政毛笔楷书及 Noto Serif CJK 的网页字形子集，许可文件随站存放。
 ../type/MaShanZheng-OFL.txt
