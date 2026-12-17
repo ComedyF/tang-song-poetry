@@ -201,7 +201,7 @@ function cylinder(c,x,y,h,r,al,phase,side,isBlue,portrait,angle){
 class PageArt {
  constructor({mutedMotion,done,beat}){
   this.reduced=mutedMotion;this.done=done;this.beat=beat;
-  this.halo=$('#aura');this.rods=$('#rollers');this.book=$('#diptych');this.veil=$('#veil');this.roll=$('#scroll');this.paper=$('#folio');this.silk=$('#silk');
+  this.halo=$('#aura');this.rods=$('#rollers');this.book=$('#diptych');this.backdrop=$('.backdrop');this.veil=$('#veil');this.roll=$('#scroll');this.paper=$('#folio');this.silk=$('#silk');
   this.door=$$('[data-book]');this.labels=$$('.invitation');
   this.mobile=matchMedia('(max-aspect-ratio: 9/10)');this.wanted=-1;this.current=[0,0];this.seen=[0,0];this.which=-1;this.progress=0;this.speed=0;this.before=0;this.painted=-1;this.dirty=true;this.nudge=null;
   this.a=performance.now();this.start=this.a;
@@ -214,23 +214,38 @@ class PageArt {
     btn.addEventListener('blur',()=>{if(!this.speed&&this.wanted===n)this.hover(-1)});
   });
   this.resize();window.addEventListener('resize',()=>this.resize());window.addEventListener('blur',()=>{if(!this.speed)this.hover(-1)});
-  new ResizeObserver(()=>this.resize()).observe(this.book);
+  new ResizeObserver(()=>this.resize()).observe($('#stage'));
   requestAnimationFrame(x=>this.draw(x));
  }
  resize(){
   let rect=$('#stage').getBoundingClientRect();this.W=rect.width;this.H=rect.height;this.port=this.mobile.matches;
-  this.square=matchMedia('(min-aspect-ratio: 626/1000) and (max-aspect-ratio: 11/9)').matches;
-  this.phone=matchMedia('(max-aspect-ratio: 5/8)').matches;
-  const r=this.book.getBoundingClientRect(),w=this.W,h=this.H;
-  this.WA=this.square?1254:this.phone?941:1672;this.HA=this.square?1254:this.phone?1672:941;this.rect=r;
-  this.c=area(this.halo,r.width,r.height,1.55);this.c.scale(r.width/this.WA,r.height/this.HA);
+  // Match picture's first applicable source. The titles, cranes and ribbon
+  // are part of the painting. Only the narrow paper margins may be cropped.
+  const [portrait,square]=$$('source',this.book);
+  this.phone=matchMedia(portrait.media).matches;
+  this.square=!this.phone&&matchMedia(square.media).matches;
+  const w=this.W,h=this.H;
+  [this.WA,this.HA]=this.phone?[941,1672]:this.square?[1254,1254]:[1672,941];
+  const scale=Math.min(w/this.WA,h*(this.phone||this.square?1.032:1.068)/this.HA);
+  const bw=this.WA*scale,bh=this.HA*scale;
+  this.book.style.width=bw+'px';this.book.style.height=bh+'px';
+  this.book.dataset.fit=bw<w-.1?'sides':bh<h-.1?'paper':'flush';
+  this.backdrop.classList.toggle('sides',this.book.dataset.fit==='sides');
+  this.rect=this.book.getBoundingClientRect();
+  this.c=area(this.halo,bw,bh,1.55);this.c.scale(scale,scale);
   this.rod=area(this.rods,w,h,2);
-  this.pad=this.port?Math.max(13,w*.041):Math.max(w*.047,(w-2.08*h)/2);
+  this.pad=this.port?Math.max(13,w*.041):Math.max(w*.047,(w-1.88*h)/2);
   this.radius=this.port?Math.min(11,Math.max(6.1,w*.0165)):Math.max(6.4,Math.min(w*.0126,h*.0227,28));
-  this.top=this.port?Math.max(this.radius*2.91,h*.047):Math.max(this.radius*2.93,h*.085,(h-w*.675)*.5);
+  this.top=this.port?Math.max(this.radius*2.91,h*.047):Math.max(this.radius*2.93,h*.07,(h-w*.64)*.5);
   this.FW=w-this.pad*2;this.FH=h-this.top*2;
   this.paper.style.inset=this.top+'px '+this.pad+'px';
-  this.life=area($('#rivulet'),this.FW*.44,this.FH,1.35);this.life.scale(this.FW/1672,this.FH/941);
+  // The landscape and its water, light and petal effects share one scale.
+  // Extra scroll width is taken up by paper to the right of the picture.
+  const plate=this.FH/941,plateWidth=1672*plate;
+  this.paper.style.setProperty('--plate-width',plateWidth+'px');
+  if(!this.port){
+   this.life=area($('#rivulet'),plateWidth*.44,this.FH,1.35);this.life.scale(plate,plate);
+  }
   this.dirty=true;this.painted=-1;this.lastBook=-1;this.lastTide=-1;
   if(this.progress>0||this.speed)this.scroll(this.progress,0);
  }
@@ -256,7 +271,7 @@ class PageArt {
   if(side>=0)this.show(side);
   this.which=side;this.speed=0;
   this.roll.hidden=this.veil.hidden=side<0;
-  this.book.style.filter=this.book.style.opacity='';
+  this.backdrop.style.filter=this.book.style.filter=this.book.style.opacity='';
   this.roll.style.pointerEvents='';
   if(side>=0)this.scroll(1,0);
   this.repaint()
@@ -284,7 +299,7 @@ class PageArt {
    this.paintBook(t,quiet,stamp);this.lastBook=stamp;
   }
   if(this.which>=0&&(moving||this.dirty||Math.abs(old-p)>.0001))this.scroll(p,t);
-  if(this.which>=0&&(this.dirty||(!quiet&&stamp-this.lastTide>=39)||this.lastTide<0)){
+  if(!this.port&&this.which>=0&&(this.dirty||(!quiet&&stamp-this.lastTide>=39)||this.lastTide<0)){
    this.life.clearRect(0,0,770,955);
    if(!quiet)inkWaves(this.life,t,this.which===1);
    this.lastTide=stamp;
@@ -294,17 +309,17 @@ class PageArt {
    this.speed=0;this.roll.style.pointerEvents='';this.done(true);
   }else if(this.speed<0&&p<=0){
    this.speed=0;this.which=-1;this.hover(-1);this.roll.hidden=this.veil.hidden=true;
-   this.book.style.filter='';this.book.style.opacity='';this.done(false);
+   this.backdrop.style.filter=this.book.style.filter='';this.book.style.opacity='';this.done(false);
   }
  }
  paintBook(t,quiet,stamp){
   const c=this.c,p=this.square?2:this.phone,w=this.WA,h=this.HA;
   c.clearRect(0,0,w,h);
   const l=this.current[0],r=this.current[1];
-  if(l+r>.002){
-   c.fillStyle=gradient(c,0,0,w,0,[0,'rgba(9,15,23,'+r*.29+')',.42,'rgba(20,13,10,'+r*.214+')',.501,'#00000000',.56,'rgba(9,18,28,'+l*.205+')',1,'rgba(13,17,24,'+l*.285+')']);
-   c.fillRect(0,0,w,h);
-  }
+  // Feather the inactive leaf's shade before the binding and the outer paper.
+  const ry=h*(this.phone?.45:.425),rx=w*.255;
+  gleam(c,w*.255,ry,rx,'20,13,10',r*.39,ry/rx);
+  gleam(c,w*.745,ry,rx,'9,18,28',l*.38,ry/rx);
   const elapsed=i=>quiet?1.4:Math.max(0,(stamp-this.seen[i])/1000);
   if(!quiet||l+r>0){
    day(c,t,p,l,elapsed(0));night(c,t,p,r,elapsed(1));flow(c,t,p,l,r);
@@ -327,8 +342,8 @@ class PageArt {
  scroll(p,t){
   const c=this.rod,W=this.W,H=this.H,w=this.FW,h=this.FH,mp=this.port,S=this.which===1;
   const shade=range(p,0,.48),bg=range(p,.042,.60);
-  this.veil.style.opacity=shade;this.book.style.filter=(bg>.005?'blur('+(bg*(mp?5:9.5)).toFixed(2)+'px) saturate('+(1-.24*bg)+')':'');
-  const pivot=(S?.694:.303)*W;
+  this.veil.style.opacity=shade;this.backdrop.style.filter=this.book.style.filter=(bg>.005?'blur('+(bg*(mp?5:9.5)).toFixed(2)+'px) saturate('+(1-.24*bg)+')':'');
+  const pivot=W*.5+this.rect.width*(S?.194:-.197);
   const x0=mix(pivot,W*.5,range(p,.142,.808));
   const y0=H*(.48+.02*range(p,.15,.715));
   const rise=range(p,.042,.324),al=range(p,.042,.206);

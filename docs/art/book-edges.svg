@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <!-- Let the mountains recede into the next range. Keep the pine,
+       blossom branches and slim outer corners of the binding intact. -->
+  <defs>
+    <filter id="mist" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+    <filter id="edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <path fill="white" filter="url(#mist)"
+    d="M118-140H1554V208Q1554 330 1590 420L1605 764L1536 930V1110H136V930L67 764L82 420Q118 330 118 208Z"/>
+  <path fill="white" filter="url(#edge)"
+    d="M170 100H1502L1540 319L1598 346L1622 366L1661 433L1651 460L1604 487L1668 720L1666 735L1532 764H140L6 735L4 720L64 469L9 438L18 406L69 373L78 339L136 305Z"/>
+</svg>

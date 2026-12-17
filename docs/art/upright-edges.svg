@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- The two upright paintings share a nearly vertical book edge.
+       Start the transition where the board meets the bank of clouds. -->
+  <defs>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3.6"/>
+    </filter>
+    <filter id="clouds" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="23"/>
+    </filter>
+  </defs>
+  <path fill="white" filter="url(#clouds)"
+    d="M83 -100H917L947 255L980 553V811Q962 953 860 1000V1100H140V1000Q38 953 20 811V553L53 255Z"/>
+  <path fill="white" filter="url(#soft)"
+    d="M152 64H848L941 95L967 113L995 416L1008 481V829Q1002 849 953 863Q883 887 770 932H230Q117 887 47 863Q-2 849-8 829V481L5 416L33 113L59 95Z"/>
+</svg>
