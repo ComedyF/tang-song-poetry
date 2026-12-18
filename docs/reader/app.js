@@ -253,6 +253,7 @@ function goPiece(id,opt={}){
  const a=find(id);if(!a||art.speed)return;
  cancelOpening();
  if(!lore[id])return openReading(a,opt);
+ recital.clear();
  clearTimeout(tracker);
  const prev=piece;
  if(prev){stash();if(!opt.pop)route()}
@@ -261,7 +262,9 @@ function goPiece(id,opt={}){
  if(!opt.across)resumeL=null;
  if(opt.across&&prev)resumeL=prev.id;
  tour.onRead(a,opt,prev);
- piece=a;const T=a.book==='tang',w=work();
+ piece=a;
+ $('#recite').hidden=!voicedPoems.has(id);
+ const T=a.book==='tang',w=work();
  const back=opt.resume?stateFor(id):opt;
  view=Object.hasOwn(views,back.view)?back.view:'verse';
  passage=Number.isInteger(back.passage)&&phraseList(a)[back.passage]?back.passage:a.id==='s63'?1:0;
@@ -294,6 +297,7 @@ function nextJumpBack(){
 }
 function hidePiece(focus=true,forceBook=false,pop=false){
  cancelOpening();if(!piece)return;
+ const restartScore=recital.clear();
  const a=piece;
  clearTimeout(tracker);stash();
  hidePlayer();hideDrawer(false);if(!$('#theatre').hidden)endPlay(false);
@@ -308,7 +312,7 @@ function hidePiece(focus=true,forceBook=false,pop=false){
  if(!pop)route();
  if(current){renderList();art.parts=[$('.inscription'),$('.sectionhead'),$('.fillet'),...$$('.entry'),$('.pager')]}
  if(!current&&forceBook){showBook(a.book);return}
- if(music.playing||music.hardOff)music.play('home');else {music.key='home';music.show()}
+ if(restartScore||music.playing||music.hardOff)music.play('home');else {music.key='home';music.show()}
  art.repaint();
  if(focus){const target=current?$('#entries [data-poem="'+a.id+'"]')||$('#closebook'):$('[data-book="'+a.book+'"]');target.focus({preventScroll:true})}
 }
@@ -385,7 +389,7 @@ function keys(e){
  if(e.key==='/'){e.preventDefault();panel('search')}
 }
 function wire(){
- music.prepare();updatePrefMotion(reduced);
+ music.prepare();recital.prepare();updatePrefMotion(reduced);
  if('ResizeObserver' in window){
   const fit=new ResizeObserver(()=>frameText());
   for(const el of $$('#paper,#verse,#headline,#byline,#foreword'))fit.observe(el)

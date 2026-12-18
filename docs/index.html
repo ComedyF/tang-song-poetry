@@ -47,6 +47,7 @@
  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></symbol>
  <symbol id="ribbon" viewBox="0 0 24 24"><path d="M5 4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17L12 16l-7 5.5Z"/></symbol>
  <symbol id="silence" viewBox="0 0 24 24"><path d="M14.5 6.5V2.8L7.7 8H3v8h3.3m3.1.5 5.1 4V12m4.3-1.8a6.2 6.2 0 0 1-1.1 6.5M2.8 21.5 21.3 2.6"/></symbol>
+ <symbol id="voiceWave" viewBox="0 0 24 24"><path d="M2.5 10v4M7.25 6v12M12 3v18M16.75 7v10M21.5 10v4" stroke-linecap="round" stroke-width="1.85"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4v16l13-8Z"/></symbol>
  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
@@ -124,6 +125,7 @@
     <div id="leafTools">
      <button id="quickAct" data-panel="play" hidden>入戏</button>
      <button id="moving" aria-label="暂停画面"><svg><use href="#pause"/></svg></button>
+     <button id="recite" hidden class="readingNow" data-state="ready" aria-label="播放本篇 AI 朗诵" title="播放本篇 AI 朗诵"><svg aria-hidden="true"><use href="#voiceWave"/></svg><span>朗诵</span></button>
      <button class="askNow" data-panel="ask"><svg><use href="#star"/></svg>问诗</button>
      <button id="keep" aria-label="收藏本篇"><svg><use href="#ribbon"/></svg></button>
     </div>

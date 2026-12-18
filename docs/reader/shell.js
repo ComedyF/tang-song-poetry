@@ -83,7 +83,7 @@ const music={
  },
  async play(key=this.key,opt={}){
   if(!trackList[key])return;
-  if(opt.manual){this.hardOff=false;writePref('silent',false);if(!this.level)this.volume(68)}
+  if(opt.manual){recital.pause();recital.held=null;this.hardOff=false;writePref('silent',false);if(!this.level)this.volume(68)}
   const retry=key===this.key&&this.playing;
   if(this.hardOff){
    if(key!==this.key){this.offset=0;this.key=key}
@@ -175,6 +175,133 @@ const music={
   });
  }
 };
+
+// Each reading already contains this poem's score. Pause the loop without
+// changing the reader's saved music setting, even if decoding is still pending.
+// Only completed readings have a button. No request is needed to discover availability.
+const voicedPoems=new Set((
+ 't1001 t1002 t1004 t1005 t1006 t1009 t1012 t1015 t1016 t1018 t1021 t1022 t1026 t1027 ' +
+ 't1028 t1030 t1033 t1035 t1036 t1037 t1039 t1040 t1041 t1042 t1044 t1047 t1050 t1060 ' +
+ 't1065 t1070 t1076 t1084 t1085 t1087 t1089 t1090 t1091 t1092 t1093 t1094 t1095 t1096 ' +
+ 't1097 t1098 t1099 t1101 t1102 t1103 t1104 t1107 t1109 t1110 t1111 t1112 t1113 t1114 ' +
+ 't1115 t1116 t1117 t1118 t1119 t1120 t1121 t1122 t1123 t1124 t1125 t1126 t1127 t1128 ' +
+ 't1129 t1130 t1131 t1132 t1134 t1135 t1136 t1137 t1138 t1139 t1140 t1141 t1142 t1143 ' +
+ 't1146 t1147 t1148 t1149 t1150 t1151 t1152 t1153 t1154 t1155 t1156 t1157 t1158 t1159 ' +
+ 't1160 t1161 t1162 t1163 t1164 t1165 t1166 t1167 t1168 t1169 t1170 t1171 t1172 t1174 ' +
+ 't1175 t1176 t1177 t1178 t1179 t1183 t1185 t1186 t1187 t1188 t1189 t1190 t1191 t1192 ' +
+ 't1194 t1196 t1197 t1198 t1199 t1200 t1201 t1202 t1204 t1205 t1206 t1207 t1209 t1211 ' +
+ 't1213 t1216 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 ' +
+ 't13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 ' +
+ 't27 t28 t29 t1246 t1247 t1248 t1249 t1250 t1251 t1252 t1253 t1254 t1255 t1256 ' +
+ 't1257 t1258 t1259 t1260 t1261 t1263 t1264 t1265 t1266 t1267 t1268 t1269 t1270 t1271 ' +
+ 't1272 t1273 t1274 t1275 t1276 t1277 t1278 t1279 t1280 t1281 t1282 t1283 t1285 t1286 ' +
+ 't1287 t1288 t1289 t1290 t1291 t1292 t1293 t1294 t1295 t1296 t1297 t1298 t1299 t1300 ' +
+ 't1301 t1302 t1303 t1304 t1305 t1306 t1307 t1308 t1309 t1311 t1312 t1313 s2 s1003 ' +
+ 's3 s5 s6 s7 s9 s10 s1012 s11 s12 s1015 s1016 s1017 s1018 s1019 ' +
+ 's1020 s1023 s1024 s1025 s1026 s1028 s1029 s1030 s1031 s1032 s1033 s1034 s1035 s1036 ' +
+ 's1040 s1044 s1047 s1048 s1051 s1052 s1054 s1056 s1057 s1058 s1059 s1060 s1061 s1062 ' +
+ 's1063 s1064 s1065 s1067 s1068 s1069 s1070 s63 s67 s68 s69 s70 s1082 s1084 ' +
+ 's1090 s1094 s1096 s1097 s1098 s1101 s1102 s1105 s1106 s1107 s1108 s1113 s1117 s1122 ' +
+ 's1124 s1125 s1126 s1129 s1135 s1136 s1137 s1138 s1139 s1141 s1142 s1143 s1145 s1152 ' +
+ 's1153 s1156 s1157 s1160 s1161 s1163 s1164 s1170 s1173 s1176 s1180 s1184 s1185 s1188 ' +
+ 's1190 s1191 s1197 s1199 s1200 s1201 s1202 s1203 s1204 s1208 s1210 s1211 s1215 s1217 ' +
+ 's1218 s1219 s1220 s1228 s1230 s1231 s1233 s1236 s1239 s1241 s1246 s1247 s1248 s1255 ' +
+ 's1256 s1262 s1263 s1265 s1268 s1281 s1288 s1289 s1294 s1296 s1297 s1300'
+).split(' '));
+const recital={
+ audio:null,held:null,active:false,attempt:0,
+ show(state){
+  const button=$('#recite');
+  const [label,iconName,description]={
+   ready:['朗诵','voiceWave','播放本篇 AI 朗诵'],
+   loading:['载入','voiceWave','正在载入朗诵，点击暂停'],
+   playing:['暂停','pause','暂停朗诵'],
+   paused:['继续','play','继续朗诵']
+  }[state];
+  button.dataset.state=state;
+  if(state==='ready')button.style.removeProperty('--heard');
+  button.title=description;
+  button.setAttribute('aria-label',description);
+  $('use',button).setAttribute('href','#'+iconName);
+  $('span',button).textContent=label;
+ },
+ hold(){
+  if(!music.playing)return;
+  this.held=music.key;
+  music.offset=music.seconds();
+  music.playing=false;music.token++;
+  music.fade(.055);music.show()
+ },
+ restore(){
+  const k=this.held;this.held=null;
+  if(k&&piece&&!music.hardOff&&!music.playing&&k===music.key)music.play(k)
+ },
+ clear(){
+  const audio=this.audio,wasOn=!!this.held;
+  this.audio=null;this.active=false;this.held=null;this.attempt++;
+  if(audio){
+   audio.pause();audio.removeAttribute('src');audio.load();
+   this.show('ready')
+  }
+  return wasOn
+ },
+ pause(){
+  if(!this.active)return;
+  this.attempt++;this.active=false;
+  this.audio.pause();this.show('paused')
+ },
+ make(){
+  const audio=new Audio();
+  const current=()=>this.audio===audio;
+  audio.preload='none';
+  audio.onplaying=()=>{if(current()&&this.active&&!audio.paused)this.show('playing')};
+  audio.onwaiting=()=>{if(current()&&this.active&&!audio.paused)this.show('loading')};
+  let lastTime=0;
+  audio.ontimeupdate=()=>{
+   if(!current()||!Number.isFinite(audio.duration)||!audio.duration||audio.ended)return;
+   const at=audio.currentTime,button=$('#recite');
+   // In WebKit the clock can run before 'playing' after a replay or seek.
+   if(this.active&&!audio.paused&&!audio.seeking&&at>lastTime&&button.dataset.state==='loading')this.show('playing');
+   button.style.setProperty('--heard',String(at/audio.duration));lastTime=at
+  };
+  audio.onpause=()=>{if(current()&&audio.paused&&!audio.ended&&this.active)this.pause()};
+  audio.onended=()=>{
+   if(!current()||!audio.ended)return;
+   this.active=false;this.attempt++;this.show('ready');this.restore()
+  };
+  audio.onerror=()=>this.fail(audio);
+  this.audio=audio;
+  audio.src='recitations/'+piece.id+'.mp3';
+  return audio
+ },
+ fail(audio){
+  if(this.audio!==audio)return;
+  this.restore();this.clear();
+  notifyBrief('未能播放朗诵，请再点一次「朗诵」重试。')
+ },
+ async toggle(){
+  if(!piece||!voicedPoems.has(piece.id))return;
+  if(this.active)return this.pause();
+  if(!music.level){notifyBrief('音量为零，请在配乐菜单调高音量后再播放朗诵。');return}
+  this.hold();
+  const seq=++this.attempt;
+  this.active=true;this.show('loading');
+  try{
+   const audio=this.audio||this.make();
+   audio.volume=(music.level/100)**1.4;
+   await audio.play()
+  }catch(e){if(this.attempt===seq)this.fail(this.audio)}
+ },
+ prepare(){
+  $('#recite').onclick=()=>this.toggle();
+  $('#gain').addEventListener('input',e=>{
+   if(this.audio)this.audio.volume=(Number(e.target.value)/100)**1.4
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)this.pause()});
+  window.addEventListener('pagehide',()=>this.pause())
+ }
+};
+
 function hidePlayer(){$('#player').hidden=true;$('#cue').setAttribute('aria-expanded','false')}
 function bookTitle(b){return b==='tang'?'唐诗三百首':'宋词三百首'}
 function showBook(b){

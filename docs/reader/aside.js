@@ -9,6 +9,7 @@ function actSound(){
 }
 function beginPlay(which=0){
  if(!piece)return;
+ recital.pause();recital.restore();
  if(!$('#drawer').hidden)hideDrawer(false);
  hidePlayer();stageOrigin=document.activeElement;stageOffset=localView().scrollTop;stash();
  const stage=$('#theatre');stage.hidden=false;
